@@ -602,7 +602,7 @@
   },
   {
    "id": "schlager",
-   "nl": "Chanson & schlager",
+   "nl": "Schlager",
    "f": "pop",
    "y": 1950,
    "place": "Duitsland & Oostenrijk",
@@ -1005,6 +1005,20 @@
     48.2
    ],
    "from": []
+  },
+  {
+   "id": "chanson",
+   "nl": "Chanson",
+   "f": "pop",
+   "y": 1945,
+   "place": "Parijs",
+   "ll": [
+    2.35,
+    48.86
+   ],
+   "from": [
+    "crooner"
+   ]
   }
  ]
 }

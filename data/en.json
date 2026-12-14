@@ -201,9 +201,9 @@
    "Lightweight, colourful pop songs of the sixties, for teenagers with pocket money."
   ],
   "schlager": [
-   "Chanson & schlager",
+   "Schlager",
    "Germany & Austria",
-   "Sentimental sing-alongs in the national language: mainly German-language schlager from Germany and Austria, next to French chanson."
+   "Sentimental sing-alongs in the national language: German-language schlager from Germany and Austria, with Helene Fischer and Peter Maffay."
   ],
   "powerpop": [
    "Power pop & soft pop",
@@ -339,6 +339,11 @@
    "Classical & classical pop",
    "Vienna, Austria",
    "Orchestral and classically inspired songs, from Bach in a pop jacket to the film music of Ennio Morricone."
+  ],
+  "chanson": [
+   "Chanson",
+   "Paris",
+   "The French-language song with a focus on lyrics and feeling: Edith Piaf, Jacques Brel and Charles Aznavour."
   ]
  }
 }
