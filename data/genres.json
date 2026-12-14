@@ -1,82 +1,1010 @@
-{"families":[
-{"id":"wortels","nl":"Wortels","color":"#c9a227"},
-{"id":"jazz","nl":"Jazz & crooners","color":"#e0873a"},
-{"id":"folk","nl":"Country & folk","color":"#8fb339"},
-{"id":"rock","nl":"Rock","color":"#e8503a"},
-{"id":"metal","nl":"Metal & hardrock","color":"#9b2d3d"},
-{"id":"punk","nl":"Punk, wave & alternative","color":"#d94f9b"},
-{"id":"pop","nl":"Pop & songwriting","color":"#f5c400"},
-{"id":"soul","nl":"Soul, funk & disco","color":"#a86bd9"},
-{"id":"hiphop","nl":"Hiphop","color":"#3a7bd9"},
-{"id":"dance","nl":"Elektronisch & dance","color":"#2fc7d1"},
-{"id":"latin","nl":"Reggae & Latijns","color":"#27b36a"},
-{"id":"nl","nl":"Nederlandstalig & Nederpop","color":"#ff8a3d"},
-{"id":"stage","nl":"Film, musical & klassiek","color":"#9aa4b2"}
-],
-"genres":[
-{"id":"blues","nl":"Blues","f":"wortels","y":1903,"place":"Mississippi-delta, VS","ll":[-90.7,33.7],"from":[]},
-{"id":"gospel","nl":"Gospel","f":"wortels","y":1930,"place":"Chicago, VS","ll":[-87.6,41.9],"from":[]},
-{"id":"jazz","nl":"Jazz","f":"jazz","y":1910,"place":"New Orleans, VS","ll":[-90.1,30.0],"from":["blues"]},
-{"id":"swing","nl":"Swing & bigband","f":"jazz","y":1935,"place":"New York, VS","ll":[-74.0,40.7],"from":["jazz"]},
-{"id":"crooner","nl":"Crooners & easy listening","f":"jazz","y":1945,"place":"New York, VS","ll":[-74.0,40.7],"from":["swing"]},
-{"id":"jazzpop","nl":"Jazzpop & smooth jazz","f":"jazz","y":1978,"place":"Los Angeles, VS","ll":[-118.2,34.0],"from":["jazz","soul"]},
-{"id":"country","nl":"Country","f":"folk","y":1925,"place":"Nashville, VS","ll":[-86.8,36.2],"from":["blues"]},
-{"id":"folk","nl":"Folk","f":"folk","y":1958,"place":"New York, VS","ll":[-74.0,40.7],"from":["country"]},
-{"id":"folkrock","nl":"Folkrock","f":"folk","y":1965,"place":"Los Angeles, VS","ll":[-118.2,34.0],"from":["folk","rocknroll"]},
-{"id":"songwriter","nl":"Singer-songwriter","f":"folk","y":1970,"place":"Los Angeles, VS","ll":[-118.4,34.1],"from":["folkrock"]},
-{"id":"indiefolk","nl":"Indiefolk & americana","f":"folk","y":2005,"place":"Portland, VS","ll":[-122.7,45.5],"from":["folk","songwriter"]},
-{"id":"celtic","nl":"Keltisch & wereldfolk","f":"folk","y":1970,"place":"Dublin, Ierland","ll":[-6.3,53.3],"from":["folk"]},
-{"id":"rocknroll","nl":"Rock-'n-roll & rockabilly","f":"rock","y":1954,"place":"Memphis, VS","ll":[-90.0,35.1],"from":["blues","country"]},
-{"id":"surf","nl":"Surf & vroege beat","f":"rock","y":1961,"place":"Californië, VS","ll":[-118.0,33.8],"from":["rocknroll"]},
-{"id":"beat","nl":"Beat & Britse invasie","f":"rock","y":1963,"place":"Liverpool, VK","ll":[-2.99,53.4],"from":["rocknroll"]},
-{"id":"psych","nl":"Psychedelica","f":"rock","y":1966,"place":"San Francisco, VS","ll":[-122.4,37.8],"from":["beat","folkrock"]},
-{"id":"prog","nl":"Progrock & artrock","f":"rock","y":1969,"place":"Londen, VK","ll":[-0.13,51.5],"from":["psych"]},
-{"id":"glam","nl":"Glamrock","f":"rock","y":1971,"place":"Londen, VK","ll":[-0.1,51.5],"from":["beat"]},
-{"id":"classicrock","nl":"Classic rock & southern rock","f":"rock","y":1969,"place":"Verenigde Staten","ll":[-98,38],"from":["rocknroll","blues"]},
-{"id":"aor","nl":"Softrock & AOR","f":"rock","y":1976,"place":"Los Angeles, VS","ll":[-118.3,34.1],"from":["classicrock","songwriter"]},
-{"id":"heartland","nl":"Heartland & stadionrock","f":"rock","y":1975,"place":"New Jersey, VS","ll":[-74.2,40.2],"from":["classicrock","folkrock"]},
-{"id":"brit00","nl":"Britpop & indierock","f":"rock","y":1993,"place":"Londen, VK","ll":[-0.15,51.55],"from":["beat","newwave"]},
-{"id":"stadium00","nl":"Popgitaar & stadionrock 2000+","f":"rock","y":2000,"place":"Londen, VK","ll":[-0.2,51.5],"from":["brit00"]},
-{"id":"hardrock","nl":"Hardrock","f":"metal","y":1969,"place":"Londen, VK","ll":[-0.12,51.5],"from":["blues","psych"]},
-{"id":"metal","nl":"Heavy metal","f":"metal","y":1970,"place":"Birmingham, VK","ll":[-1.9,52.5],"from":["hardrock"]},
-{"id":"glammetal","nl":"Glam- & hairmetal","f":"metal","y":1983,"place":"Los Angeles, VS","ll":[-118.3,34.1],"from":["metal","glam"]},
-{"id":"thrash","nl":"Thrash & extreme metal","f":"metal","y":1983,"place":"San Francisco, VS","ll":[-122.4,37.7],"from":["metal","punk"]},
-{"id":"nu","nl":"Nu-metal & rapcore","f":"metal","y":1994,"place":"Californië, VS","ll":[-117.9,33.9],"from":["thrash","hiphop"]},
-{"id":"punk","nl":"Punk","f":"punk","y":1976,"place":"New York & Londen","ll":[-0.1,51.5],"from":["rocknroll","glam"]},
-{"id":"newwave","nl":"New wave","f":"punk","y":1977,"place":"New York, VS","ll":[-74.0,40.7],"from":["punk"]},
-{"id":"postpunk","nl":"Postpunk & gothic","f":"punk","y":1978,"place":"Manchester, VK","ll":[-2.24,53.5],"from":["punk"]},
-{"id":"alt","nl":"Alternative rock","f":"punk","y":1985,"place":"Verenigde Staten","ll":[-86,36],"from":["postpunk","punk"]},
-{"id":"grunge","nl":"Grunge","f":"punk","y":1988,"place":"Seattle, VS","ll":[-122.3,47.6],"from":["alt","metal"]},
-{"id":"poppunk","nl":"Pop-punk & emo","f":"punk","y":1994,"place":"Californië, VS","ll":[-122.2,37.8],"from":["punk","alt"]},
-{"id":"revival","nl":"Garage- & postpunkrevival","f":"punk","y":2001,"place":"New York, VS","ll":[-73.95,40.72],"from":["postpunk","alt"]},
-{"id":"pop","nl":"Pop","f":"pop","y":1955,"place":"Verenigde Staten","ll":[-90,39],"from":["rocknroll","crooner"]},
-{"id":"bubblegum","nl":"Bubblegum & sixtiespop","f":"pop","y":1964,"place":"Verenigde Staten","ll":[-75,40],"from":["pop"]},
-{"id":"schlager","nl":"Chanson & schlager","f":"pop","y":1950,"place":"Parijs, Frankrijk","ll":[2.35,48.86],"from":["crooner"]},
-{"id":"powerpop","nl":"Powerpop & soft pop","f":"pop","y":1972,"place":"Londen, VK","ll":[-0.15,51.5],"from":["beat","pop"]},
-{"id":"synthpop","nl":"Synthpop","f":"pop","y":1978,"place":"Londen, VK","ll":[-0.1,51.52],"from":["newwave","prog"]},
-{"id":"dancepop","nl":"Dancepop & hitfabriek","f":"pop","y":1983,"place":"Los Angeles, VS","ll":[-118.25,34.05],"from":["pop","disco","synthpop"]},
-{"id":"balladpop","nl":"Powerballads & adult contemporary","f":"pop","y":1980,"place":"Los Angeles, VS","ll":[-118.5,34.0],"from":["aor","pop"]},
-{"id":"electropop","nl":"Elektropop & streamingpop","f":"pop","y":2008,"place":"Stockholm, Zweden","ll":[18.07,59.33],"from":["dancepop","house"]},
-{"id":"soul","nl":"Soul & Motown","f":"soul","y":1957,"place":"Detroit, VS","ll":[-83.0,42.3],"from":["gospel","blues"]},
-{"id":"funk","nl":"Funk","f":"soul","y":1965,"place":"Cincinnati, VS","ll":[-84.5,39.1],"from":["soul"]},
-{"id":"disco","nl":"Disco","f":"soul","y":1973,"place":"New York, VS","ll":[-74.0,40.7],"from":["funk","soul"]},
-{"id":"rnb","nl":"Modern r&b & neosoul","f":"soul","y":1990,"place":"New York, VS","ll":[-73.9,40.8],"from":["soul","hiphop"]},
-{"id":"hiphop","nl":"Hiphop","f":"hiphop","y":1973,"place":"The Bronx, New York","ll":[-73.9,40.85],"from":["funk"]},
-{"id":"rap90","nl":"Gangsta & westcoast rap","f":"hiphop","y":1988,"place":"Compton, VS","ll":[-118.2,33.9],"from":["hiphop"]},
-{"id":"trap","nl":"Trap & moderne rap","f":"hiphop","y":2003,"place":"Atlanta, VS","ll":[-84.4,33.75],"from":["rap90"]},
-{"id":"house","nl":"House","f":"dance","y":1984,"place":"Chicago, VS","ll":[-87.6,41.9],"from":["disco"]},
-{"id":"techno","nl":"Techno & trance","f":"dance","y":1988,"place":"Detroit, VS","ll":[-83.05,42.33],"from":["synthpop","house"]},
-{"id":"eurodance","nl":"Eurodance & happy hardcore","f":"dance","y":1990,"place":"Europa","ll":[8.7,50.1],"from":["house","dancepop"]},
-{"id":"edm","nl":"EDM & festivaldance","f":"dance","y":2010,"place":"Stockholm & Amsterdam","ll":[4.9,52.37],"from":["house","techno"]},
-{"id":"triphop","nl":"Triphop & downtempo","f":"dance","y":1991,"place":"Bristol, VK","ll":[-2.6,51.45],"from":["hiphop","postpunk"]},
-{"id":"reggae","nl":"Reggae & ska","f":"latin","y":1968,"place":"Kingston, Jamaica","ll":[-76.8,18.0],"from":["soul"]},
-{"id":"latin","nl":"Latin & wereldmuziek","f":"latin","y":1960,"place":"Havana, Cuba","ll":[-82.4,23.1],"from":["jazz"]},
-{"id":"nederpop","nl":"Nederpop & Nederlandstalige rock","f":"nl","y":1964,"place":"Den Haag, Nederland","ll":[4.3,52.08],"from":["beat"]},
-{"id":"levenslied","nl":"Levenslied & volkslied","f":"nl","y":1930,"place":"Amsterdam, Nederland","ll":[4.9,52.37],"from":["schlager"]},
-{"id":"kleinkunst","nl":"Kleinkunst & cabaret","f":"nl","y":1955,"place":"Amsterdam, Nederland","ll":[4.89,52.36],"from":["schlager","songwriter"]},
-{"id":"nlpop","nl":"Nederlandstalige pop","f":"nl","y":1988,"place":"Nederland & Vlaanderen","ll":[5.1,52.1],"from":["nederpop","pop"]},
-{"id":"feest","nl":"Feestmuziek & carnaval","f":"nl","y":1980,"place":"Brabant, Nederland","ll":[5.3,51.6],"from":["levenslied","dancepop"]},
-{"id":"nederhop","nl":"Nederhop","f":"nl","y":1992,"place":"Amsterdam, Nederland","ll":[4.95,52.35],"from":["hiphop"]},
-{"id":"soundtrack","nl":"Film, musical & orkestraal","f":"stage","y":1930,"place":"Hollywood, VS","ll":[-118.3,34.1],"from":["swing"]},
-{"id":"klassiek","nl":"Klassiek & klassiek-pop","f":"stage","y":1700,"place":"Wenen, Oostenrijk","ll":[16.37,48.2],"from":[]}
-]}
+{
+ "families": [
+  {
+   "id": "wortels",
+   "nl": "Wortels",
+   "color": "#c9a227"
+  },
+  {
+   "id": "jazz",
+   "nl": "Jazz & crooners",
+   "color": "#e0873a"
+  },
+  {
+   "id": "folk",
+   "nl": "Country & folk",
+   "color": "#8fb339"
+  },
+  {
+   "id": "rock",
+   "nl": "Rock",
+   "color": "#e8503a"
+  },
+  {
+   "id": "metal",
+   "nl": "Metal & hardrock",
+   "color": "#9b2d3d"
+  },
+  {
+   "id": "punk",
+   "nl": "Punk, wave & alternative",
+   "color": "#d94f9b"
+  },
+  {
+   "id": "pop",
+   "nl": "Pop & songwriting",
+   "color": "#f5c400"
+  },
+  {
+   "id": "soul",
+   "nl": "Soul, funk & disco",
+   "color": "#a86bd9"
+  },
+  {
+   "id": "hiphop",
+   "nl": "Hiphop",
+   "color": "#3a7bd9"
+  },
+  {
+   "id": "dance",
+   "nl": "Elektronisch & dance",
+   "color": "#2fc7d1"
+  },
+  {
+   "id": "latin",
+   "nl": "Reggae & Latijns",
+   "color": "#27b36a"
+  },
+  {
+   "id": "nl",
+   "nl": "Nederlandstalig & Nederpop",
+   "color": "#ff8a3d"
+  },
+  {
+   "id": "stage",
+   "nl": "Film, musical & klassiek",
+   "color": "#9aa4b2"
+  }
+ ],
+ "genres": [
+  {
+   "id": "blues",
+   "nl": "Blues",
+   "f": "wortels",
+   "y": 1903,
+   "place": "Mississippi-delta, VS",
+   "ll": [
+    -90.7,
+    33.7
+   ],
+   "from": []
+  },
+  {
+   "id": "gospel",
+   "nl": "Gospel",
+   "f": "wortels",
+   "y": 1930,
+   "place": "Chicago, VS",
+   "ll": [
+    -87.6,
+    41.9
+   ],
+   "from": []
+  },
+  {
+   "id": "jazz",
+   "nl": "Jazz",
+   "f": "jazz",
+   "y": 1910,
+   "place": "New Orleans, VS",
+   "ll": [
+    -90.1,
+    30.0
+   ],
+   "from": [
+    "blues"
+   ]
+  },
+  {
+   "id": "swing",
+   "nl": "Swing & bigband",
+   "f": "jazz",
+   "y": 1935,
+   "place": "New York, VS",
+   "ll": [
+    -74.0,
+    40.7
+   ],
+   "from": [
+    "jazz"
+   ]
+  },
+  {
+   "id": "crooner",
+   "nl": "Crooners & easy listening",
+   "f": "jazz",
+   "y": 1945,
+   "place": "New York, VS",
+   "ll": [
+    -74.0,
+    40.7
+   ],
+   "from": [
+    "swing"
+   ]
+  },
+  {
+   "id": "jazzpop",
+   "nl": "Jazzpop & smooth jazz",
+   "f": "jazz",
+   "y": 1978,
+   "place": "Los Angeles, VS",
+   "ll": [
+    -118.2,
+    34.0
+   ],
+   "from": [
+    "jazz",
+    "soul"
+   ]
+  },
+  {
+   "id": "country",
+   "nl": "Country",
+   "f": "folk",
+   "y": 1925,
+   "place": "Nashville, VS",
+   "ll": [
+    -86.8,
+    36.2
+   ],
+   "from": [
+    "blues"
+   ]
+  },
+  {
+   "id": "folk",
+   "nl": "Folk",
+   "f": "folk",
+   "y": 1958,
+   "place": "New York, VS",
+   "ll": [
+    -74.0,
+    40.7
+   ],
+   "from": []
+  },
+  {
+   "id": "folkrock",
+   "nl": "Folkrock",
+   "f": "folk",
+   "y": 1965,
+   "place": "Los Angeles, VS",
+   "ll": [
+    -118.2,
+    34.0
+   ],
+   "from": [
+    "folk",
+    "rocknroll"
+   ]
+  },
+  {
+   "id": "songwriter",
+   "nl": "Singer-songwriter",
+   "f": "folk",
+   "y": 1970,
+   "place": "Los Angeles, VS",
+   "ll": [
+    -118.4,
+    34.1
+   ],
+   "from": [
+    "folkrock"
+   ]
+  },
+  {
+   "id": "indiefolk",
+   "nl": "Indiefolk & americana",
+   "f": "folk",
+   "y": 2005,
+   "place": "Portland, VS",
+   "ll": [
+    -122.7,
+    45.5
+   ],
+   "from": [
+    "folk",
+    "songwriter"
+   ]
+  },
+  {
+   "id": "celtic",
+   "nl": "Keltisch & wereldfolk",
+   "f": "folk",
+   "y": 1970,
+   "place": "Dublin, Ierland",
+   "ll": [
+    -6.3,
+    53.3
+   ],
+   "from": [
+    "folk"
+   ]
+  },
+  {
+   "id": "rocknroll",
+   "nl": "Rock-'n-roll & rockabilly",
+   "f": "rock",
+   "y": 1954,
+   "place": "Memphis, VS",
+   "ll": [
+    -90.0,
+    35.1
+   ],
+   "from": [
+    "blues",
+    "country"
+   ]
+  },
+  {
+   "id": "surf",
+   "nl": "Surf & vroege beat",
+   "f": "rock",
+   "y": 1961,
+   "place": "Californië, VS",
+   "ll": [
+    -118.0,
+    33.8
+   ],
+   "from": [
+    "rocknroll"
+   ]
+  },
+  {
+   "id": "beat",
+   "nl": "Beat & Britse invasie",
+   "f": "rock",
+   "y": 1963,
+   "place": "Liverpool, VK",
+   "ll": [
+    -2.99,
+    53.4
+   ],
+   "from": [
+    "rocknroll"
+   ]
+  },
+  {
+   "id": "psych",
+   "nl": "Psychedelica",
+   "f": "rock",
+   "y": 1966,
+   "place": "San Francisco, VS",
+   "ll": [
+    -122.4,
+    37.8
+   ],
+   "from": [
+    "beat",
+    "folkrock"
+   ]
+  },
+  {
+   "id": "prog",
+   "nl": "Progrock & artrock",
+   "f": "rock",
+   "y": 1969,
+   "place": "Londen, VK",
+   "ll": [
+    -0.13,
+    51.5
+   ],
+   "from": [
+    "psych"
+   ]
+  },
+  {
+   "id": "glam",
+   "nl": "Glamrock",
+   "f": "rock",
+   "y": 1971,
+   "place": "Londen, VK",
+   "ll": [
+    -0.1,
+    51.5
+   ],
+   "from": [
+    "rocknroll",
+    "psych"
+   ]
+  },
+  {
+   "id": "classicrock",
+   "nl": "Classic rock & southern rock",
+   "f": "rock",
+   "y": 1969,
+   "place": "Verenigde Staten",
+   "ll": [
+    -98,
+    38
+   ],
+   "from": [
+    "rocknroll",
+    "blues"
+   ]
+  },
+  {
+   "id": "aor",
+   "nl": "Softrock & AOR",
+   "f": "rock",
+   "y": 1976,
+   "place": "Los Angeles, VS",
+   "ll": [
+    -118.3,
+    34.1
+   ],
+   "from": [
+    "classicrock",
+    "songwriter"
+   ]
+  },
+  {
+   "id": "heartland",
+   "nl": "Heartland & stadionrock",
+   "f": "rock",
+   "y": 1975,
+   "place": "New Jersey, VS",
+   "ll": [
+    -74.2,
+    40.2
+   ],
+   "from": [
+    "classicrock",
+    "folkrock"
+   ]
+  },
+  {
+   "id": "brit00",
+   "nl": "Britpop & indierock",
+   "f": "rock",
+   "y": 1993,
+   "place": "Londen, VK",
+   "ll": [
+    -0.15,
+    51.55
+   ],
+   "from": [
+    "beat",
+    "newwave"
+   ]
+  },
+  {
+   "id": "stadium00",
+   "nl": "Popgitaar & stadionrock 2000+",
+   "f": "rock",
+   "y": 2000,
+   "place": "Londen, VK",
+   "ll": [
+    -0.2,
+    51.5
+   ],
+   "from": [
+    "brit00"
+   ]
+  },
+  {
+   "id": "hardrock",
+   "nl": "Hardrock",
+   "f": "metal",
+   "y": 1969,
+   "place": "Londen, VK",
+   "ll": [
+    -0.12,
+    51.5
+   ],
+   "from": [
+    "blues",
+    "psych"
+   ]
+  },
+  {
+   "id": "metal",
+   "nl": "Heavy metal",
+   "f": "metal",
+   "y": 1970,
+   "place": "Birmingham, VK",
+   "ll": [
+    -1.9,
+    52.5
+   ],
+   "from": [
+    "hardrock"
+   ]
+  },
+  {
+   "id": "glammetal",
+   "nl": "Glam- & hairmetal",
+   "f": "metal",
+   "y": 1981,
+   "place": "Los Angeles, VS",
+   "ll": [
+    -118.3,
+    34.1
+   ],
+   "from": [
+    "metal",
+    "glam"
+   ]
+  },
+  {
+   "id": "thrash",
+   "nl": "Thrash & extreme metal",
+   "f": "metal",
+   "y": 1983,
+   "place": "San Francisco, VS",
+   "ll": [
+    -122.4,
+    37.7
+   ],
+   "from": [
+    "metal",
+    "punk"
+   ]
+  },
+  {
+   "id": "nu",
+   "nl": "Nu-metal & rapcore",
+   "f": "metal",
+   "y": 1994,
+   "place": "Californië, VS",
+   "ll": [
+    -117.9,
+    33.9
+   ],
+   "from": [
+    "metal",
+    "alt",
+    "hiphop"
+   ]
+  },
+  {
+   "id": "punk",
+   "nl": "Punk",
+   "f": "punk",
+   "y": 1976,
+   "place": "New York & Londen",
+   "ll": [
+    -0.1,
+    51.5
+   ],
+   "from": [
+    "rocknroll",
+    "glam"
+   ]
+  },
+  {
+   "id": "newwave",
+   "nl": "New wave",
+   "f": "punk",
+   "y": 1977,
+   "place": "New York, VS",
+   "ll": [
+    -74.0,
+    40.7
+   ],
+   "from": [
+    "punk"
+   ]
+  },
+  {
+   "id": "postpunk",
+   "nl": "Postpunk & gothic",
+   "f": "punk",
+   "y": 1978,
+   "place": "Manchester, VK",
+   "ll": [
+    -2.24,
+    53.5
+   ],
+   "from": [
+    "punk"
+   ]
+  },
+  {
+   "id": "alt",
+   "nl": "Alternative rock",
+   "f": "punk",
+   "y": 1985,
+   "place": "Verenigde Staten",
+   "ll": [
+    -86,
+    36
+   ],
+   "from": [
+    "postpunk",
+    "punk"
+   ]
+  },
+  {
+   "id": "grunge",
+   "nl": "Grunge",
+   "f": "punk",
+   "y": 1988,
+   "place": "Seattle, VS",
+   "ll": [
+    -122.3,
+    47.6
+   ],
+   "from": [
+    "alt",
+    "metal"
+   ]
+  },
+  {
+   "id": "poppunk",
+   "nl": "Pop-punk & emo",
+   "f": "punk",
+   "y": 1994,
+   "place": "Californië, VS",
+   "ll": [
+    -122.2,
+    37.8
+   ],
+   "from": [
+    "punk",
+    "alt"
+   ]
+  },
+  {
+   "id": "revival",
+   "nl": "Garage- & postpunkrevival",
+   "f": "punk",
+   "y": 2001,
+   "place": "New York, VS",
+   "ll": [
+    -73.95,
+    40.72
+   ],
+   "from": [
+    "postpunk",
+    "alt"
+   ]
+  },
+  {
+   "id": "pop",
+   "nl": "Pop",
+   "f": "pop",
+   "y": 1955,
+   "place": "Verenigde Staten",
+   "ll": [
+    -90,
+    39
+   ],
+   "from": [
+    "rocknroll",
+    "crooner"
+   ]
+  },
+  {
+   "id": "bubblegum",
+   "nl": "Bubblegum & sixtiespop",
+   "f": "pop",
+   "y": 1967,
+   "place": "Verenigde Staten",
+   "ll": [
+    -75,
+    40
+   ],
+   "from": [
+    "pop"
+   ]
+  },
+  {
+   "id": "schlager",
+   "nl": "Chanson & schlager",
+   "f": "pop",
+   "y": 1950,
+   "place": "Duitsland & Oostenrijk",
+   "ll": [
+    10.5,
+    50.5
+   ],
+   "from": [
+    "crooner"
+   ]
+  },
+  {
+   "id": "powerpop",
+   "nl": "Powerpop & soft pop",
+   "f": "pop",
+   "y": 1972,
+   "place": "Londen, VK",
+   "ll": [
+    -0.15,
+    51.5
+   ],
+   "from": [
+    "beat",
+    "pop"
+   ]
+  },
+  {
+   "id": "synthpop",
+   "nl": "Synthpop",
+   "f": "pop",
+   "y": 1978,
+   "place": "Londen, VK",
+   "ll": [
+    -0.1,
+    51.52
+   ],
+   "from": [
+    "newwave",
+    "prog"
+   ]
+  },
+  {
+   "id": "dancepop",
+   "nl": "Dancepop & hitfabriek",
+   "f": "pop",
+   "y": 1983,
+   "place": "Los Angeles, VS",
+   "ll": [
+    -118.25,
+    34.05
+   ],
+   "from": [
+    "pop",
+    "disco",
+    "synthpop"
+   ]
+  },
+  {
+   "id": "balladpop",
+   "nl": "Powerballads & adult contemporary",
+   "f": "pop",
+   "y": 1975,
+   "place": "Los Angeles, VS",
+   "ll": [
+    -118.5,
+    34.0
+   ],
+   "from": [
+    "aor",
+    "pop"
+   ]
+  },
+  {
+   "id": "electropop",
+   "nl": "Elektropop & streamingpop",
+   "f": "pop",
+   "y": 2008,
+   "place": "Stockholm, Zweden",
+   "ll": [
+    18.07,
+    59.33
+   ],
+   "from": [
+    "dancepop",
+    "house"
+   ]
+  },
+  {
+   "id": "soul",
+   "nl": "Soul & Motown",
+   "f": "soul",
+   "y": 1957,
+   "place": "Detroit, VS",
+   "ll": [
+    -83.0,
+    42.3
+   ],
+   "from": [
+    "gospel",
+    "blues"
+   ]
+  },
+  {
+   "id": "funk",
+   "nl": "Funk",
+   "f": "soul",
+   "y": 1965,
+   "place": "Cincinnati, VS",
+   "ll": [
+    -84.5,
+    39.1
+   ],
+   "from": [
+    "soul"
+   ]
+  },
+  {
+   "id": "disco",
+   "nl": "Disco",
+   "f": "soul",
+   "y": 1973,
+   "place": "New York, VS",
+   "ll": [
+    -74.0,
+    40.7
+   ],
+   "from": [
+    "funk",
+    "soul"
+   ]
+  },
+  {
+   "id": "rnb",
+   "nl": "Modern r&b & neosoul",
+   "f": "soul",
+   "y": 1990,
+   "place": "New York, VS",
+   "ll": [
+    -73.9,
+    40.8
+   ],
+   "from": [
+    "soul",
+    "hiphop"
+   ]
+  },
+  {
+   "id": "hiphop",
+   "nl": "Hiphop",
+   "f": "hiphop",
+   "y": 1973,
+   "place": "The Bronx, New York",
+   "ll": [
+    -73.9,
+    40.85
+   ],
+   "from": [
+    "funk"
+   ]
+  },
+  {
+   "id": "rap90",
+   "nl": "Gangsta & westcoast rap",
+   "f": "hiphop",
+   "y": 1988,
+   "place": "Compton, VS",
+   "ll": [
+    -118.2,
+    33.9
+   ],
+   "from": [
+    "hiphop"
+   ]
+  },
+  {
+   "id": "trap",
+   "nl": "Trap & moderne rap",
+   "f": "hiphop",
+   "y": 2003,
+   "place": "Atlanta, VS",
+   "ll": [
+    -84.4,
+    33.75
+   ],
+   "from": [
+    "rap90"
+   ]
+  },
+  {
+   "id": "house",
+   "nl": "House",
+   "f": "dance",
+   "y": 1984,
+   "place": "Chicago, VS",
+   "ll": [
+    -87.6,
+    41.9
+   ],
+   "from": [
+    "disco"
+   ]
+  },
+  {
+   "id": "techno",
+   "nl": "Techno & trance",
+   "f": "dance",
+   "y": 1988,
+   "place": "Detroit, VS",
+   "ll": [
+    -83.05,
+    42.33
+   ],
+   "from": [
+    "synthpop",
+    "house"
+   ]
+  },
+  {
+   "id": "eurodance",
+   "nl": "Eurodance & happy hardcore",
+   "f": "dance",
+   "y": 1990,
+   "place": "Europa",
+   "ll": [
+    8.7,
+    50.1
+   ],
+   "from": [
+    "house",
+    "dancepop"
+   ]
+  },
+  {
+   "id": "edm",
+   "nl": "EDM & festivaldance",
+   "f": "dance",
+   "y": 2010,
+   "place": "Stockholm & Amsterdam",
+   "ll": [
+    4.9,
+    52.37
+   ],
+   "from": [
+    "house",
+    "techno"
+   ]
+  },
+  {
+   "id": "triphop",
+   "nl": "Triphop & downtempo",
+   "f": "dance",
+   "y": 1991,
+   "place": "Bristol, VK",
+   "ll": [
+    -2.6,
+    51.45
+   ],
+   "from": [
+    "hiphop",
+    "postpunk"
+   ]
+  },
+  {
+   "id": "reggae",
+   "nl": "Reggae & ska",
+   "f": "latin",
+   "y": 1968,
+   "place": "Kingston, Jamaica",
+   "ll": [
+    -76.8,
+    18.0
+   ],
+   "from": [
+    "soul"
+   ]
+  },
+  {
+   "id": "latin",
+   "nl": "Latin & wereldmuziek",
+   "f": "latin",
+   "y": 1960,
+   "place": "Havana, Cuba",
+   "ll": [
+    -82.4,
+    23.1
+   ],
+   "from": [
+    "jazz"
+   ]
+  },
+  {
+   "id": "nederpop",
+   "nl": "Nederpop & Nederlandstalige rock",
+   "f": "nl",
+   "y": 1964,
+   "place": "Den Haag, Nederland",
+   "ll": [
+    4.3,
+    52.08
+   ],
+   "from": [
+    "beat"
+   ]
+  },
+  {
+   "id": "levenslied",
+   "nl": "Levenslied & volkslied",
+   "f": "nl",
+   "y": 1930,
+   "place": "Amsterdam, Nederland",
+   "ll": [
+    4.9,
+    52.37
+   ],
+   "from": [
+    "schlager"
+   ]
+  },
+  {
+   "id": "kleinkunst",
+   "nl": "Kleinkunst & cabaret",
+   "f": "nl",
+   "y": 1955,
+   "place": "Amsterdam, Nederland",
+   "ll": [
+    4.89,
+    52.36
+   ],
+   "from": [
+    "schlager",
+    "songwriter"
+   ]
+  },
+  {
+   "id": "nlpop",
+   "nl": "Nederlandstalige pop",
+   "f": "nl",
+   "y": 1988,
+   "place": "Nederland & Vlaanderen",
+   "ll": [
+    5.1,
+    52.1
+   ],
+   "from": [
+    "nederpop",
+    "pop"
+   ]
+  },
+  {
+   "id": "feest",
+   "nl": "Feestmuziek & carnaval",
+   "f": "nl",
+   "y": 1980,
+   "place": "Brabant, Nederland",
+   "ll": [
+    5.3,
+    51.6
+   ],
+   "from": [
+    "levenslied",
+    "dancepop"
+   ]
+  },
+  {
+   "id": "nederhop",
+   "nl": "Nederhop",
+   "f": "nl",
+   "y": 1989,
+   "place": "Amsterdam, Nederland",
+   "ll": [
+    4.95,
+    52.35
+   ],
+   "from": [
+    "hiphop"
+   ]
+  },
+  {
+   "id": "soundtrack",
+   "nl": "Film, musical & orkestraal",
+   "f": "stage",
+   "y": 1930,
+   "place": "Hollywood, VS",
+   "ll": [
+    -118.3,
+    34.1
+   ],
+   "from": [
+    "swing"
+   ]
+  },
+  {
+   "id": "klassiek",
+   "nl": "Klassiek & klassiek-pop",
+   "f": "stage",
+   "y": 1700,
+   "place": "Wenen, Oostenrijk",
+   "ll": [
+    16.37,
+    48.2
+   ],
+   "from": []
+  }
+ ]
+}

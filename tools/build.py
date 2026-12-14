@@ -8,6 +8,9 @@ apple=L('data/apple.json') if os.path.exists('data/apple.json') else {}
 cls={}
 for f in sorted(glob.glob('data/classified/part*.json')): cls.update(L(f))
 ids={x['id'] for x in g['genres']}
+for f in sorted(glob.glob('data/audit/applied*.json'))+['data/overrides.json']:
+    if os.path.exists(f):
+        for k,v in L(f).items(): cls[k][0]=v if v in ids else cls[k][0]
 songs=[];miss=[];yfix=0
 for r in range(1,2001):
     c=cls.get(str(r));t=chart[r]

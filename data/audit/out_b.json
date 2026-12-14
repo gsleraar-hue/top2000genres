@@ -1,0 +1,7 @@
+[
+{"id":"glammetal","y":1981,"place":null,"ll":null,"from":null,"desc":null,"reden":"Wikipedia (Glam metal) en Perplexity: ontstaan eind jaren 70 in Los Angeles (Van Halen 1978, Mötley Crüe debuut 1981); 1983 is het commerciële hoogtepunt, niet het begin."},
+{"id":"nu","y":null,"place":null,"ll":null,"from":["metal","alt","hiphop"],"desc":null,"reden":"Wikipedia (Nu metal) en Perplexity: voortgekomen uit alternative metal, groove metal en hiphop/funk; thrash is geen directe ouder."},
+{"id":"bubblegum","y":1967,"place":null,"ll":null,"from":null,"desc":null,"reden":"Wikipedia (Bubblegum music): genre ontstaat midden/eind jaren 60 (Buddah/Kasenetz-Katz, 1910 Fruitgum Co. 1967-68); 1964 is te vroeg."},
+{"id":"schlager","y":null,"place":"Duitsland & Oostenrijk","ll":[10.5,50.5],"from":null,"desc":"Sentimentele meezingers in de landstaal: vooral de Duitstalige schlager uit Duitsland en Oostenrijk, naast het Franse chanson.","reden":"Wikipedia (Schlager music): schlager is Duitstalig, ontstaan in jaren 50 in West-Duitsland/Oostenrijk; Parijs is de plaats van het chanson, niet van schlager."},
+{"id":"balladpop","y":1975,"place":null,"ll":null,"from":null,"desc":null,"reden":"Perplexity: power ballad ontstond in de jaren 70, soft-rock/AC-ballads uit midden jaren 70 (Carpenters, Elton John, Billboard AC-format 1979); 1980 is te laat."}
+]
