@@ -79,7 +79,7 @@ body.zen #app{grid-template-rows:minmax(0,1fr) auto auto}
 h4{font:12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:14px 0 6px;font-weight:400}
 .songs{display:flex;flex-direction:column}
 .song{display:grid;grid-template-columns:46px 1fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.cv.big span{opacity:1;font-size:20px}.cv.big{box-shadow:0 2px 8px #0003}.amb{display:inline-flex;align-items:center;gap:6px;background:#D63A31;color:#fff;text-decoration:none;font:600 12px var(--body);padding:8px 12px;border-radius:4px}.hchart{width:100%;height:auto;display:block;margin:6px 0 4px}.hchart text{font:10px var(--mono);fill:var(--soft)}.hstat{display:flex;gap:18px;margin:8px 0}.hstat div{font:700 20px var(--oswald,Oswald)}.hstat small{display:block;font:11px var(--body);color:var(--soft);font-weight:400}.song .tt{cursor:pointer}.song .tt:hover b{text-decoration:underline}
+.cv.big span{opacity:1;font-size:20px}.cv.big{box-shadow:0 2px 8px #0003}.amb{display:inline-flex;align-items:center;gap:6px;background:#D63A31;color:#fff;text-decoration:none;font:600 12px var(--body);padding:8px 12px;border-radius:4px}.hchart{width:100%;height:auto;display:block;margin:6px 0 4px;cursor:crosshair;touch-action:pan-y}.hchart text{font:10px var(--mono);fill:var(--soft)}.hstat{display:flex;gap:18px;margin:8px 0}.hstat div{font:700 20px var(--oswald,Oswald)}.hstat small{display:block;font:11px var(--body);color:var(--soft);font-weight:400}.song .tt{cursor:pointer}.song .tt:hover b{text-decoration:underline}
 .song.hl{background:var(--yellow);margin:0 -8px;padding:8px;border-radius:3px}
 .song .r{font:700 12px var(--mono);color:var(--red)}
 .song b{font-weight:600}.song em{display:block;font-style:normal;color:var(--soft);font-size:12px}
@@ -459,10 +459,19 @@ function histChart(h,color){const W=360,Hh=200,m={l:34,r:10,t:10,b:22},y0=1999,y
  const mxr=mx>100?Math.ceil(mx/100)*100:100,y=yl([1,mxr],[m.t,Hh-m.b]);
  const ticks=(mxr>600?[1,10,100,500,2000].filter(v=>v<=mxr):[1,25,50,75,100,200,300,400,500,600].filter(v=>v<=mxr));
  const segs=[];let cur=[];for(let yr=y0;yr<=y1;yr++){const p=h.find(d=>d[0]===yr);if(p)cur.push(p);else{if(cur.length)segs.push(cur);cur=[]}}if(cur.length)segs.push(cur);
- return `<svg class="hchart" viewBox="0 0 ${W} ${Hh}">${ticks.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#d8d2c2"/><text x="${m.l-5}" y="${y(v)+3}" text-anchor="end">${v}</text>`).join('')}
+ const pts=h.map(d=>({x:+x(d[0]).toFixed(1),y:+y(d[1]).toFixed(1),yr:d[0],p:d[1]}));
+ return `<svg class="hchart" viewBox="0 0 ${W} ${Hh}" data-pts='${JSON.stringify(pts)}' data-w="${W}">${ticks.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#d8d2c2"/><text x="${m.l-5}" y="${y(v)+3}" text-anchor="end">${v}</text>`).join('')}
  ${[1999,2005,2010,2015,2020,2026].map(v=>`<text x="${x(v)}" y="${Hh-6}" text-anchor="middle">${v}</text>`).join('')}
  ${segs.map(sg=>`<path d="${d3.line().x(d=>x(d[0])).y(d=>y(d[1]))(sg)}" fill="none" stroke="${color}" stroke-width="2.5"/>`).join('')}
- ${h.map(d=>`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="${d[0]===2026?5:3.2}" fill="${d[0]===2026?'#D63A31':color}" stroke="#fff" stroke-width="1"><title>${d[0]}: ${d[1]}</title></circle>`).join('')}</svg>`}
+ ${h.map(d=>`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="${d[0]===2026?5:3.2}" fill="${d[0]===2026?'#D63A31':color}" stroke="#fff" stroke-width="1"></circle>`).join('')}
+ <line id="hvl" y1="${m.t}" y2="${Hh-m.b}" stroke="#1C1B19" stroke-width="1" stroke-dasharray="3 3" style="display:none"/><circle id="hvd" r="6" fill="#F2D500" stroke="#1C1B19" stroke-width="2" style="display:none"/>
+ <g id="hvt" style="display:none"><rect rx="3" height="34" width="86" fill="#1C1B19"/><text id="hvt1" x="8" y="14" style="fill:#F2D500;font:700 11px var(--mono)"></text><text id="hvt2" x="8" y="28" style="fill:#fff;font:600 12px var(--body)"></text></g></svg>`}
+function histHover(){const sv=document.querySelector('#panel .hchart');if(!sv)return;const pts=JSON.parse(sv.dataset.pts),W=+sv.dataset.w;if(!pts.length)return;
+ const q=id=>sv.querySelector('#'+id),show=on=>['hvl','hvd','hvt'].forEach(i=>q(i).style.display=on?'':'none');
+ const mv=e=>{const r=sv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let b=pts[0];pts.forEach(d=>{if(Math.abs(d.x-px)<Math.abs(b.x-px))b=d});
+  q('hvl').setAttribute('x1',b.x);q('hvl').setAttribute('x2',b.x);q('hvd').setAttribute('cx',b.x);q('hvd').setAttribute('cy',b.y);
+  q('hvt1').textContent=b.yr;q('hvt2').textContent=tr('plek')+' '+b.p;const tx=Math.min(W-92,Math.max(2,b.x-43)),ty=b.y<60?b.y+12:b.y-46;q('hvt').setAttribute('transform','translate('+tx+','+ty+')');show(true)};
+ sv.addEventListener('pointermove',mv);sv.addEventListener('pointerdown',mv);sv.addEventListener('pointerleave',()=>show(false))}
 function openSong(rank){const s=S.find(x=>x.rank===rank);if(!s)return;const g=G[s.g],f=FAM[g.f];state.song=s;state.sel=null;
  const raw=HIST[rank],h=raw?raw.map((p,i)=>p?[H0+i,p]:null).filter(Boolean):[];
  const fr=fragUrl(s),cu=coverUrl(s);
@@ -475,7 +484,7 @@ function openSong(rank){const s=S.find(x=>x.rank===rank);if(!s)return;const g=G[
  <span class="chip">${gN(g)}</span><h2>${esc(s.title)}</h2><div class="meta">${esc(s.artist)} · ${s.year} · ${tr('plek')} ${s.rank} · ${when(s)}</div></div>
  <div class="pb"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><button class="cv big" data-r="${s.rank}" style="width:72px;height:72px;flex:none;${cu?`background-image:url('${cu}')`:''}" ${fr?`onclick="toggleSong(${s.rank})"`:'disabled'}><span>${fr?'▶':''}</span></button><a class="amb" target="_blank" rel="noopener" href="${appleUrl(s)}">${APPLE_I}<span>Apple Music</span></a></div>
  ${body}<h4>${tr('hgenre')}</h4><div class="links"><button onclick="select('${g.id}')">${gN(g)}</button></div></div>`;
- $('#panel').classList.add('open');$('#panel').scrollTop=0;applyState();markPlaying()}
+ $('#panel').classList.add('open');$('#panel').scrollTop=0;applyState();markPlaying();histHover()}
 function closePanel(){$('#panel').classList.remove('open');state.sel=null;state.song=null;applyState()}
 function songRow(s,hl){const cu=coverUrl(s),fr=fragUrl(s);
  return `<div class="song${hl?' hl':''}" data-r="${s.rank}"><button class="cv" data-r="${s.rank}" ${fr?`onclick="toggleSong(${s.rank})"`:'disabled'} title="${fr?'▶':tr('nofrag')}" style="${cu?`background-image:url('${cu}')`:''}"><span>${fr?'▶':''}</span></button><span class="tt" onclick="openSong(${s.rank})"><b>${esc(s.title)}</b><em>${s.rank} · ${esc(s.artist)} · ${s.year}<br>${when(s)}</em></span><a class="am" href="${appleUrl(s)}" target="_blank" rel="noopener" title="${tr('apple')}">${APPLE_I}</a></div>`}
