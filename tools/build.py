@@ -15,7 +15,7 @@ for r in range(1,2001):
     y=int(years.get(r) or c[1]); yfix+=(y!=c[1])
     title=re.sub(r'\s*\((Albumversie|Single versie|Singleversie)\)','',t['title'])
     cover=(t.get('coverUrl') or '').split('?')[0].replace('https://npo-artistdb.b-cdn.net/images/','')
-    pv=(t.get('previewUrl') or '').split('?')[0].replace('https://assets.stemtool.npox.nl/audio/','')
+    pv=(t.get('previewUrl') or '').split('?')[0];pv=('S'+pv.split('/')[-1]) if 'scdn.co' in pv else pv.replace('https://assets.stemtool.npox.nl/audio/','')
     a=apple.get(str(r)) or 0
     bt=t_=None
     iso=chart_full[r]['broadcastTime'];tm=(int(iso[8:10])-25)*1440+int(iso[11:13])*60+int(iso[14:16])
