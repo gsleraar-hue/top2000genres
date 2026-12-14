@@ -41,7 +41,12 @@ if os.path.exists('data/gender/all.json'):
         w=wm.get(raw[str(r)][1])
         if w: who[str(r)]={'solo':'s','duo':'d','groep':'g'}[w[0]]+w[1]
     print('who',len(who))
-data={'families':g['families'],'genres':g['genres'],'songs':songs,'hist':hist,'who':who}
+ever={}
+if os.path.exists('data/history_raw.json'):
+    hr=json.load(open('data/history_raw.json'));ne=[len(v) for v in hr.values() if v]
+    ever={'total':len(ne)+(2000-len(hist)),'db':len(ne),'once':sum(1 for n in ne if n==1),'always':sum(1 for n in ne if n==28)}
+    print('ever',ever)
+data={'families':g['families'],'genres':g['genres'],'songs':songs,'hist':hist,'who':who,'ever':ever}
 tpl=open('src/index.html',encoding='utf8').read()
 open('index.html','w',encoding='utf8').write(tpl.replace('/*DATA*/null',json.dumps(data,ensure_ascii=False,separators=(',',':'))))
 

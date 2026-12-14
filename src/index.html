@@ -336,7 +336,7 @@ function renderRecords(){const nl=lang==='nl',tt=(a,b)=>nl?a:b;
  const nlTop=S.filter(x=>x.cc==='NL').sort((a,b)=>a.rank-b.rank).slice(0,8);
  const blocks=[[1,100],[101,500],[501,1000],[1001,1500],[1501,2000]].map(([a,b])=>[a+'–'+b,Math.round(d3.mean(S.filter(x=>x.rank>=a&&x.rank<=b),x=>x.year))]);
  const nArt=new Set(S.map(x=>x.artist)).size,oneHit=by.filter(a=>a[1]===1).length;
- const strip=[[S.length,tt('nummers','songs')],[nArt,tt('artiesten','artists')],[oneHit,tt('met maar 1 nummer','with just 1 song')],[Math.round(d3.mean(S,x=>x.year)),tt('gemiddeld jaar','average year')],[Math.round(S.filter(x=>x.cc==='NL').length/S.length*100)+'%',tt('Nederlands','Dutch')],[S.filter(x=>x.year>=2020).length,tt('nummers uit 2020+','songs from 2020+')]];
+ const EV=D.ever||{};const strip=[[S.length,tt('nummers','songs')],...(EV.total?[[EV.total+'+',tt('verschillende nummers ooit in de lijst','different songs ever in the list')],[EV.once,tt('stonden maar één keer in de lijst','were in the list just once')],[EV.always,tt('stonden in elke editie','were in every edition')]]:[]),[nArt,tt('artiesten','artists')],[oneHit,tt('met maar 1 nummer','with just 1 song')],[Math.round(d3.mean(S,x=>x.year)),tt('gemiddeld jaar','average year')],[Math.round(S.filter(x=>x.cc==='NL').length/S.length*100)+'%',tt('Nederlands','Dutch')],[S.filter(x=>x.year>=2020).length,tt('nummers uit 2020+','songs from 2020+')]];
 
  const wh=x=>WHO[x.rank]||'gx',isV=x=>wh(x)[1]==='v';
  const GC={m:'#4C7DFF',v:'#D63A31',g:'#F2D500',x:'#8a867c'},SC={s:'#F2D500',d:'#D63A31',g:'#4C7DFF'};
