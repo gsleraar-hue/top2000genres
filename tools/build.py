@@ -30,3 +30,6 @@ open('index.html','w',encoding='utf8').write(tpl.replace('/*DATA*/null',json.dum
 
 if os.path.exists('src/poster.html'):
     open('poster.html','w',encoding='utf8').write(open('src/poster.html',encoding='utf8').read().replace('/*DATA*/null',json.dumps(data,ensure_ascii=False,separators=(',',':'))))
+
+os.makedirs('public',exist_ok=True)
+open('public/index.html','w',encoding='utf8').write(open('index.html',encoding='utf8').read())

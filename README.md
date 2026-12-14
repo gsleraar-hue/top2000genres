@@ -21,3 +21,7 @@ This merges `data/raw.json` (parsed from the NPO PDF with `tools/parse.py`, need
 ## Data caveats
 
 Genre, release year and country of each song were assigned from general music knowledge, not from a database. Release years of some Dutch-language songs are estimates. Corrections are welcome in `data/classified/`.
+
+## Live
+
+https://top2000genres.gsleraar.workers.dev (Cloudflare Worker, static assets). Deploy: `python -I tools/build.py` then `wrangler deploy`.
