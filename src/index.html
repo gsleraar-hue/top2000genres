@@ -53,7 +53,7 @@ svg{display:block}
 #yearbig{position:absolute;right:22px;top:6px;font:700 clamp(48px,9vw,110px)/1 var(--display);color:rgba(242,213,0,.13);pointer-events:none;z-index:1;font-variant-numeric:tabular-nums}
 @keyframes halo{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.55}}
 .halo{transform-box:fill-box;transform-origin:center;animation:halo 1.1s ease-in-out infinite}
-#year,#yv{display:none!important}
+#yl2{font:11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
 #fs{position:absolute;right:14px;bottom:14px;z-index:4;width:36px;height:36px;border-radius:4px;border:1px solid #3A3833;background:#1C1B19;color:#fff;font:600 18px/1 var(--body)}
 #fs:hover{border-color:var(--yellow)}
 body.zen header,body.zen .sub,body.zen .fam{display:none}
@@ -198,8 +198,8 @@ a.am.big svg{width:15px;height:15px}
   <label class="snd"><input type="checkbox" id="snd"><span id="sndl">Met geluid</span></label>
   <div class="tempo"><span id="tl">Tempo</span><button data-t="0.5">½×</button><button data-t="1">1×</button><button data-t="2">2×</button><button data-t="4">4×</button></div>
   <label class="vol"><span id="vl">Volume</span><input type="range" id="vol" min="0" max="1" step="0.05"></label>
-  <span id="yv">2026</span>
-  <input id="year" type="range" min="1700" max="2026" value="2026">
+  <span id="yl2">Genres t/m</span><span id="yv">2026</span>
+  <input id="year" type="range" min="1956" max="2026" value="2026" title="Toon alleen genres die tot dit jaar waren ontstaan">
   <span class="n" id="cnt"></span>
 </footer>
 </div>
@@ -228,7 +228,7 @@ const T={
  songs:{nl:'nummers',en:'songs'},genres:{nl:'genres',en:'genres'},emerged:{nl:'ontstaan',en:'emerged'},best:{nl:'hoogste plek',en:'highest rank'},avg:{nl:'gem. jaar',en:'avg. year'},most:{nl:'Meest',en:'Most'},
  from:{nl:'Komt voort uit',en:'Grew out of'},to:{nl:'Leidde tot',en:'Led to'},dec:{nl:'Per decennium',en:'Per decade'},inlist:{nl:'Nummers in de lijst',en:'Songs in the list'},none:{nl:'Geen nummers in deze selectie.',en:'No songs in this selection.'},
  genre:{nl:'genre',en:'genre'},nothing:{nl:'Niets gevonden',en:'Nothing found'},more:{nl:'meer, gemarkeerd op de kaart',en:'more, highlighted on the map'},
- apple:{nl:'Luister op Apple Music',en:'Listen on Apple Music'},nofrag:{nl:'Geen fragment beschikbaar',en:'No preview available'},fs:{nl:'Volledig scherm',en:'Full screen'},hist:{nl:'Door de jaren heen',en:'Through the years'},histsub:{nl:'Positie in de Top 2000 per jaar (hoger = beter)',en:'Position in the Top 2000 per year (higher = better)'},hnew:{nl:'Nieuw in 2026: nog geen eerdere noteringen',en:'New in 2026: no earlier entries yet'},hnone:{nl:'Waarschijnlijk nieuw in de Top 2000: NPO heeft nog geen eerdere noteringen',en:'Probably new in the Top 2000: NPO has no earlier entries yet'},hbest:{nl:'Hoogste plek',en:'Highest'},hyrs:{nl:'Edities in de lijst',en:'Editions in the list'},hfirst:{nl:'Eerste keer',en:'First entry'},hout:{nl:'Niet in de lijst',en:'Not in the list'},hgenre:{nl:'Bekijk het genre',en:'View the genre'},zin:{nl:'Inzoomen',en:'Zoom in'},zout:{nl:'Uitzoomen',en:'Zoom out'},zfit:{nl:'Passend maken',en:'Fit'},
+ apple:{nl:'Luister op Apple Music',en:'Listen on Apple Music'},nofrag:{nl:'Geen fragment beschikbaar',en:'No preview available'},fs:{nl:'Volledig scherm',en:'Full screen'},yl:{nl:'Genres t/m',en:'Genres up to'},yt:{nl:'Toon alleen genres die tot dit jaar waren ontstaan',en:'Only show genres that had emerged by this year'},hist:{nl:'Door de jaren heen',en:'Through the years'},histsub:{nl:'Positie in de Top 2000 per jaar (hoger = beter)',en:'Position in the Top 2000 per year (higher = better)'},hnew:{nl:'Nieuw in 2026: nog geen eerdere noteringen',en:'New in 2026: no earlier entries yet'},hnone:{nl:'Waarschijnlijk nieuw in de Top 2000: NPO heeft nog geen eerdere noteringen',en:'Probably new in the Top 2000: NPO has no earlier entries yet'},hbest:{nl:'Hoogste plek',en:'Highest'},hyrs:{nl:'Edities in de lijst',en:'Editions in the list'},hfirst:{nl:'Eerste keer',en:'First entry'},hout:{nl:'Niet in de lijst',en:'Not in the list'},hgenre:{nl:'Bekijk het genre',en:'View the genre'},zin:{nl:'Inzoomen',en:'Zoom in'},zout:{nl:'Uitzoomen',en:'Zoom out'},zfit:{nl:'Passend maken',en:'Fit'},
  snd:{nl:'Met geluid',en:'With sound'},capgenre:{nl:'Genre',en:'Genre'},capnew:{nl:'Ontstaan in',en:'Emerged in'},capold:{nl:'Zo klinkt het: oudste nummer van dit genre in de Top 2000',en:'This is how it sounds: oldest song of this genre in the Top 2000'},capnone:{nl:'Geen nummer van dit genre in de Top 2000 (toch een eigen plek in de stamboom)',en:'No song of this genre in the Top 2000 (but it has its place in the family tree)'},plek:{nl:'plek',en:'rank'},tempo:{nl:'Tempo',en:'Speed'},volume:{nl:'Volume',en:'Volume'},mdots:{nl:'Stippen',en:'Dots'},mtext:{nl:'Titels',en:'Titles'},sub2:{nl:'Radio 2 · editie 2026',en:'Radio 2 · 2026 edition'},pickp:{nl:'Kies een nummer om te beluisteren',en:'Pick a song to listen'}};
 const tr=k=>T[k][lang];
 const DAYS={nl:['zo','ma','di','wo','do','vr','za'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
@@ -291,7 +291,7 @@ function setView(v){state.view=v;zk=null;document.querySelectorAll('#views butto
 function applyLang(){document.documentElement.lang=lang;$('#lang').textContent=lang==='nl'?'EN':'NL';
  document.querySelectorAll('#views button').forEach((b,i)=>b.textContent=T.views[lang][i]);
  $('#qi').placeholder=tr('ph');$('#sub').textContent=tr('sub');$('#h1').textContent=tr('h1');$('#lshow').textContent=tr('show');$('#bsub').textContent=tr('sub2');$('#sndl').textContent=tr('snd');$('#tl').textContent=tr('tempo');$('#vl').textContent=tr('volume');document.querySelectorAll('#bmode button').forEach(b=>{b.textContent=b.dataset.m==='dots'?tr('mdots'):tr('mtext');b.classList.toggle('on',b.dataset.m===state.bmode)});
- $('#fs').title=tr('fs');$('#zin').title=tr('zin');$('#zout').title=tr('zout');$('#zfit').title=tr('zfit');$('#pam').innerHTML=APPLE_I+'<span>Apple Music</span>';
+ $('#fs').title=tr('fs');$('#yl2').textContent=tr('yl');$('#year').title=tr('yt');$('#zin').title=tr('zin');$('#zout').title=tr('zout');$('#zfit').title=tr('zfit');$('#pam').innerHTML=APPLE_I+'<span>Apple Music</span>';
  $('#play').textContent=state.playing?tr('pause'):tr('play');rankLabel();
  famBox.html(f=>`<i style="background:${f.color}"></i>${fN(f)}`);
  if(state.sel)openGenre(state.sel);else if(state.song)openGenre(state.song.g,state.song);
@@ -345,7 +345,30 @@ function renderRecords(){const nl=lang==='nl',tt=(a,b)=>nl?a:b;
  const topV=S.filter(isV).sort((a,b)=>a.rank-b.rank).slice(0,8);
  const byV=d3.rollups(S.filter(isV),v=>v.length,x=>x.artist).sort((a,b)=>b[1]-a[1]).slice(0,10);
  const topD=S.filter(x=>wh(x)[0]==='d').sort((a,b)=>a.rank-b.rank).slice(0,6),topS=S.filter(x=>wh(x)[0]==='s').sort((a,b)=>a.rank-b.rank).slice(0,6);
+
+ const pos=x=>HIST[x.rank]?HIST[x.rank].filter(p=>p>0):[];
+ const prevPos=x=>HIST[x.rank]?HIST[x.rank].slice(0,-1).filter(p=>p>0):[];
+ const careerHigh=S.filter(x=>{const q=prevPos(x);return q.length>=5&&x.rank<Math.min(...q)}).sort((a,b)=>a.rank-b.rank).slice(0,8);
+ const careerLow=S.filter(x=>{const q=prevPos(x);return q.length>=5&&x.rank>Math.max(...q)}).sort((a,b)=>b.rank-a.rank).slice(0,8);
+ const sd=x=>d3.deviation(pos(x)),steady=S.filter(x=>pos(x).length>=20&&x.rank<=1000).map(x=>({...x,sd:sd(x)})).sort((a,b)=>a.sd-b.sd).slice(0,8);
+ const wild=S.filter(x=>pos(x).length>=20).map(x=>({...x,sd:sd(x)})).sort((a,b)=>b.sd-a.sd).slice(0,8);
+ const wonders=by.filter(a=>a[1]===1).map(a=>S.find(x=>x.artist===a[0])).sort((a,b)=>a.rank-b.rank).slice(0,8);
+ const nt=t=>t.toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9\u00e0-\u00ff ]/g,'').trim();
+ const dupT=d3.rollups(S,v=>v,x=>nt(x.title)).filter(a=>a[1].length>1&&a[0].length>2).sort((a,b)=>b[1].length-a[1].length||a[1][0].rank-b[1][0].rank).slice(0,8);
+ const famKeys=Object.fromEntries(D.families.map(f=>[f.id,f.color])),famNames=Object.fromEntries(D.families.map(f=>[f.id,fN(f)]));
+ const famDef=[1960,1970,1980,1990,2000,2010,2020].map(d=>[d+'s',x=>x.year>=d&&x.year<d+10]);
+ const first=S.reduce((a,b)=>a.t<b.t?a:b),last=S.reduce((a,b)=>a.t>b.t?a:b);
+ const letters=d3.rollups(S,v=>v.length,x=>(nt(x.title).replace(/^(the|a|an|de|het|een|le|la|el) /,'')[0]||'?').toUpperCase()).sort((a,b)=>b[1]-a[1]).slice(0,8);
  stage.html('<div class="rec"><div class="rstrip">'+strip.map(a=>`<div><b>${a[0]}</b><small>${a[1]}</small></div>`).join('')+'</div><div class="rg">'+
+ card(tt('Hoogste ooit','Career highs'),tt('Staat dit jaar op zijn hoogste plek sinds 1999','At its highest position since 1999 this year'),careerHigh.map(x=>row(x,['up','▲ '+(Math.min(...prevPos(x))-x.rank)+' '+tt('beter dan ooit','above best')])).join(''))+
+ card(tt('Laagste ooit','Career lows'),tt('Staat dit jaar op zijn laagste plek sinds 1999','At its lowest position since 1999 this year'),careerLow.map(x=>row(x,['dn','▼ '+(x.rank-Math.max(...prevPos(x)))+' '+tt('slechter dan ooit','below worst')])).join(''))+
+ card(tt('Rotsvast','Rock solid'),tt('Beweegt het minst door de jaren heen (top 1000, 20+ edities)','Moves the least over the years (top 1000, 20+ editions)'),steady.map(x=>row(x,['nw','±'+Math.round(x.sd)])).join(''))+
+ card(tt('Wispelturig','Unpredictable'),tt('Beweegt het meest door de jaren heen','Moves the most over the years'),wild.map(x=>row(x,['dn','±'+Math.round(x.sd)])).join(''))+
+ card(tt('Hoogste artiesten met één nummer','Highest artists with one song'),tt('Artiesten met maar één nummer in de lijst','Artists with only one song in the list'),wonders.map(x=>row(x,['nw',x.year])).join(''))+
+ card(tt('Dezelfde titel, andere nummers','Same title, different songs'),tt('Titels die vaker in de lijst staan','Titles that appear more than once'),dupT.map(a=>`<div class="rr" onclick="openSong(${a[1][0].rank})"><b>${a[1].length}×</b><span>${esc(a[1][0].title)}<em>${a[1].map(x=>esc(x.artist)).slice(0,3).join(' · ')}</em></span><i class="nw"></i></div>`).join(''))+
+ card(tt('Genres door de tijd','Genre families over time'),tt('Aandeel per familie, per decennium van uitgave','Share per family, by decade of release'),stack(famDef,x=>G[x.g].f,famKeys,famNames))+
+ card(tt('Begin en einde van de uitzending','Start and end of the broadcast'),tt('Eerste en laatste nummer, 25 t/m 31 december','First and last song, 25–31 December'),row(first,['nw',when(first)])+row(last,['nw',when(last)]))+
+ card(tt('Populaire beginletters','Popular first letters'),tt('Eerste letter van de titel (zonder lidwoord)','First letter of the title (without article)'),pb(letters))+
  card(tt('Man, vrouw of gemengd?','Male, female or mixed?'),tt('Zanger(es) of bezetting, per plek in de lijst','Singer or line-up, by place in the list'),stack(blocksDef,wh2=>wh2.rank?wh(wh2)[1]:'x',GC,GN))+
  card(tt('Man of vrouw per decennium','Male or female by decade'),tt('Op jaar van uitgave','By release year'),stack(decDef,x=>wh(x)[1],GC,GN))+
  card(tt('Solo, duo of groep?','Solo, duo or group?'),tt('Per plek in de lijst','By place in the list'),stack(blocksDef,x=>wh(x)[0],SC,SN))+
