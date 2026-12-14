@@ -1,3 +1,4 @@
 data/*.pdf
 data/apple.log
 __pycache__/
+.wrangler/
