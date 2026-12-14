@@ -1,0 +1,66 @@
+blues | Blues | familie wortels | ontstaan 1903 Mississippi-delta, VS | Droevige, bluesy zang met een 12-maatsschema: de grondstof van bijna alle populaire muziek die hierna kwam.
+gospel | Gospel | familie wortels | ontstaan 1930 Chicago, VS | Zwarte kerkmuziek met uitbundige samenzang en call-and-response. Soul en r&b zijn eruit voortgekomen.
+jazz | Jazz | familie jazz | ontstaan 1910 New Orleans, VS | Improvisatie, swing en harmonische vrijheid. Bijna elke zanger in deze lijst heeft er iets van geleend.
+swing | Swing & bigband | familie jazz | ontstaan 1935 New York, VS | Danszalen vol bigbands in de jaren dertig en veertig, met koperblazers en een stuwende ritmesectie.
+crooner | Crooners & easy listening | familie jazz | ontstaan 1945 New York, VS | Gladde zangers met orkest: Sinatra, Nat King Cole en alles wat daarna als 'easy listening' klonk.
+jazzpop | Jazzpop & smooth jazz | familie jazz | ontstaan 1978 Los Angeles, VS | Gepolijste, zachte jazzinvloeden onder popliedjes: elektrische piano, saxofoon, strakke studio's.
+country | Country | familie folk | ontstaan 1925 Nashville, VS | Verhalen over liefde, verlies en de open weg, met steelgitaar en viool. Uit het Amerikaanse zuiden.
+folk | Folk | familie folk | ontstaan 1958 New York, VS | Akoestische liedjes met een boodschap, vaak met alleen gitaar en stem. Opgebloeid in de protestbeweging.
+folkrock | Folkrock | familie folk | ontstaan 1965 Los Angeles, VS | Folk met elektrische gitaren en drums. Dylan ging in 1965 'aan de stroom' en de rest volgde.
+songwriter | Singer-songwriter | familie folk | ontstaan 1970 Los Angeles, VS | Persoonlijke liedjes door de maker zelf gezongen, vaak aan de piano of met akoestische gitaar.
+indiefolk | Indiefolk & americana | familie folk | ontstaan 2005 Portland, VS | Moderne folk met baard en banjo, stemmige americana en luisterliedjes voor het kampvuur.
+celtic | Keltisch & wereldfolk | familie folk | ontstaan 1970 Dublin, Ierland | Ierse en Schotse volksklanken, fluiten en strijkers, vermengd met rock of wereldmuziek.
+rocknroll | Rock-'n-roll & rockabilly | familie rock | ontstaan 1954 Memphis, VS | Blues en country gegoten in een stevige beat: Elvis, Chuck Berry en de geboorte van de tiener.
+surf | Surf & vroege beat | familie rock | ontstaan 1961 Californië, VS | Galmende gitaren, zonnige samenzang en de vroege beatmuziek van de jaren zestig.
+beat | Beat & Britse invasie | familie rock | ontstaan 1963 Liverpool, VK | Vierkoppige gitaarbands uit Britse havensteden. The Beatles en The Stones veroverden de wereld.
+psych | Psychedelica | familie rock | ontstaan 1966 San Francisco, VS | Fuzz, sitar, lange stukken en bewustzijnsverruiming. De zomer van 1967 in klank.
+prog | Progrock & artrock | familie rock | ontstaan 1969 Londen, VK | Rock met klassieke ambities: lange suites, conceptalbums, synthesizers en virtuoos spel.
+glam | Glamrock | familie rock | ontstaan 1971 Londen, VK | Glitters, plateauzolen en meezingrefreinen. Bowie, T. Rex, Slade en Roxy Music.
+classicrock | Classic rock & southern rock | familie rock | ontstaan 1969 Verenigde Staten | Bluesgitaren en grote refreinen uit de jaren zeventig: de ruggengraat van de lijst.
+aor | Softrock & AOR | familie rock | ontstaan 1976 Los Angeles, VS | Gladde radiorock met mooie koorharmonieën, uitgekiende studiogeluiden en een zonnig refrein.
+heartland | Heartland & stadionrock | familie rock | ontstaan 1975 New Jersey, VS | Rock voor de gewone man: stadionrefreinen, saxofoons en verhalen uit kleine Amerikaanse steden.
+brit00 | Britpop & indierock | familie rock | ontstaan 1993 Londen, VK | Gitaarbands uit de nasleep van Beatles en Smiths. Oasis tegenover Blur, en daarna indie voor iedereen.
+stadium00 | Popgitaar & stadionrock 2000+ | familie rock | ontstaan 2000 Londen, VK | Coldplay-achtige gitaarpop met hoge zang en een stadion als thuishaven.
+hardrock | Hardrock | familie metal | ontstaan 1969 Londen, VK | Zwaarder, luider, bluesiger. Led Zeppelin en Deep Purple verlegden de grenzen van het volume.
+metal | Heavy metal | familie metal | ontstaan 1970 Birmingham, VK | Zware riffs, snelle solo's en donkere thema's. Begonnen in het grijze Birmingham.
+glammetal | Glam- & hairmetal | familie metal | ontstaan 1981 Los Angeles, VS | Metal met haarlak, spandex en pakkende refreinen: de lichte kant van de jaren tachtig.
+thrash | Thrash & extreme metal | familie metal | ontstaan 1983 San Francisco, VS | Snellere, bijtende metal. Metallica en Megadeth hielden de stunt van de punkers vol.
+nu | Nu-metal & rapcore | familie metal | ontstaan 1994 Californië, VS | Gitaren met rap, scratches en woede. Linkin Park, Korn en Disturbed rond de eeuwwisseling.
+punk | Punk | familie punk | ontstaan 1976 New York & Londen | Drie akkoorden, veel tempo en niets te verliezen. Een reactie op de opgeblazen rock.
+newwave | New wave | familie punk | ontstaan 1977 New York, VS | Punk met een pophart en keyboards: Blondie, The Cars, Talking Heads, Police.
+postpunk | Postpunk & gothic | familie punk | ontstaan 1978 Manchester, VK | Donkerder, kunstzinniger en dansbaarder. Joy Division, Cure en Siouxsie.
+alt | Alternative rock | familie punk | ontstaan 1985 Verenigde Staten | Gitaarmuziek die de radio niet wilde draaien en toch groot werd. R.E.M. en U2 leidden de weg.
+grunge | Grunge | familie punk | ontstaan 1988 Seattle, VS | Rauw, zwaar en depressief: de Seattle-sound van Nirvana, Pearl Jam en Soundgarden.
+poppunk | Pop-punk & emo | familie punk | ontstaan 1994 Californië, VS | Snelle liedjes over verveling en liefdesverdriet. Green Day, Blink-182 en Paramore.
+revival | Garage- & postpunkrevival | familie punk | ontstaan 2001 New York, VS | The Strokes, The Killers en Franz Ferdinand haalden de gitaren uit de jaren zeventig en tachtig terug.
+pop | Pop | familie pop | ontstaan 1955 Verenigde Staten | Het brede midden: liedjes die iedereen meezingt, in elke decennium net een andere jas.
+bubblegum | Bubblegum & sixtiespop | familie pop | ontstaan 1967 Verenigde Staten | Lichtgewicht, kleurrijke popliedjes van de jaren zestig, voor tieners met zakgeld.
+schlager | Schlager | familie pop | ontstaan 1950 Duitsland & Oostenrijk | Sentimentele meezingers in de landstaal: de Duitstalige schlager uit Duitsland en Oostenrijk, met Helene Fischer en Peter Maffay.
+powerpop | Powerpop & soft pop | familie pop | ontstaan 1972 Londen, VK | Heldere gitaarpop met harmonieën, rechtstreeks van de Beatles geërfd.
+synthpop | Synthpop | familie pop | ontstaan 1978 Londen, VK | Synthesizers als hoofdrolspeler. Depeche Mode, Human League en Pet Shop Boys.
+dancepop | Dancepop & hitfabriek | familie pop | ontstaan 1983 Los Angeles, VS | Gladde producties voor de dansvloer en de MTV-generatie: Madonna, Michael Jackson, Kylie.
+balladpop | Powerballads & adult contemporary | familie pop | ontstaan 1975 Los Angeles, VS | Grote ballads met veel emotie en een strijkorkest op de achtergrond.
+electropop | Elektropop & streamingpop | familie pop | ontstaan 2008 Stockholm, Zweden | Strak geproduceerde popliedjes uit de streamingtijd: Lady Gaga, The Weeknd, Dua Lipa.
+soul | Soul & Motown | familie soul | ontstaan 1957 Detroit, VS | Vurige zang met gospelkracht. Motown maakte van soul een hitfabriek, Stax hield het rauw.
+funk | Funk | familie soul | ontstaan 1965 Cincinnati, VS | Het ritme op de één: James Brown, Sly Stone en een bas die niet stilstaat.
+disco | Disco | familie soul | ontstaan 1973 New York, VS | Spiegelbollen, strijkers en vierkwartsmaat: de dansvloer van de jaren zeventig.
+rnb | Modern r&b & neosoul | familie soul | ontstaan 1990 New York, VS | Modern r&b met hiphop-beats en soulzang, van Whitney tot Rihanna en Beyoncé.
+hiphop | Hiphop | familie hiphop | ontstaan 1973 The Bronx, New York | Praten op een beat. Begon op blokfeesten in de Bronx en veroverde de wereld.
+rap90 | Gangsta & westcoast rap | familie hiphop | ontstaan 1988 Compton, VS | Harde teksten, G-funk en zwaar westcoastgeluid: Dr. Dre, Snoop, 2Pac.
+trap | Trap & moderne rap | familie hiphop | ontstaan 2003 Atlanta, VS | Rollende hi-hats, zware 808's en autotune. De sound van de moderne rap.
+house | House | familie dance | ontstaan 1984 Chicago, VS | Een stampende vierkwartsmaat uit Chicago, geboren uit de resten van disco.
+techno | Techno & trance | familie dance | ontstaan 1988 Detroit, VS | Machinaal en hypnotisch: Detroit-techno en de trance-golf van de jaren negentig.
+eurodance | Eurodance & happy hardcore | familie dance | ontstaan 1990 Europa | Meezingrefrein plus rap plus een stevige beat. Meest gespeeld in de jaren negentig.
+edm | EDM & festivaldance | familie dance | ontstaan 2010 Stockholm & Amsterdam | De grote festivals, drops en dj's als popsterren. Swedish House Mafia, Avicii, Martin Garrix.
+triphop | Triphop & downtempo | familie dance | ontstaan 1991 Bristol, VK | Traag, donker en filmisch: Massive Attack, Portishead en Morcheeba.
+reggae | Reggae & ska | familie latin | ontstaan 1968 Kingston, Jamaica | Offbeats, zware bas en een boodschap van vrede en verzet. Uit Kingston, Jamaica.
+latin | Latin & wereldmuziek | familie latin | ontstaan 1960 Havana, Cuba | Salsa, bossa nova en Spaanse gitaren die in de hitlijsten opdoken.
+nederpop | Nederpop & Nederlandstalige rock | familie nl | ontstaan 1964 Den Haag, Nederland | Nederlandse en Vlaamse bands die in hun eigen taal of het Engels de popgeschiedenis meeschreven.
+levenslied | Levenslied & volkslied | familie nl | ontstaan 1930 Amsterdam, Nederland | Sentimentele liedjes over liefde en verdriet, klassiek voor Amsterdamse kroegen en feestjes.
+kleinkunst | Kleinkunst & cabaret | familie nl | ontstaan 1955 Amsterdam, Nederland | Scherpe teksten, cabaret, chanson en gevoel voor taal. Boudewijn de Groot, Herman van Veen en Wim Sonneveld.
+nlpop | Nederlandstalige pop | familie nl | ontstaan 1988 Nederland & Vlaanderen | Nederlandstalige popmuziek van nu: warm, herkenbaar en meezingbaar.
+feest | Feestmuziek & carnaval | familie nl | ontstaan 1980 Brabant, Nederland | Meezingers, carnaval en polonaise. De ruimte waar de hele zaal opstaat.
+nederhop | Nederhop | familie nl | ontstaan 1989 Amsterdam, Nederland | Hiphop in het Nederlands. Van Extince en Postmen tot Boef en Bokoesam.
+soundtrack | Film, musical & orkestraal | familie stage | ontstaan 1930 Hollywood, VS | Muziek uit films, musicals en tv-series: hits die buiten het scherm een eigen leven kregen.
+klassiek | Klassiek & klassiek-pop | familie stage | ontstaan 1700 Wenen, Oostenrijk | Orkestrale en klassiek geïnspireerde nummers, van Bach in een popjasje tot de filmmuziek van Ennio Morricone.
+chanson | Chanson | familie pop | ontstaan 1945 Parijs | Het Franstalige lied met nadruk op tekst en gevoel: Edith Piaf, Jacques Brel en Charles Aznavour.

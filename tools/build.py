@@ -30,7 +30,11 @@ print('songs',len(songs),'missing',len(miss),'years corrected',yfix,'previews',s
 for x in g['genres']:
     x['d']=desc[x['id']];e=en['g'][x['id']];x['en']={'n':e[0],'p':e[1],'d':e[2]}
 for f in g['families']: f['en']=en['fam'][f['id']]
-data={'families':g['families'],'genres':g['genres'],'songs':songs}
+hist={}
+if os.path.exists('data/history.json'):
+    for r,v in json.load(open('data/history.json')).items():
+        m=dict(v);hist[r]=[m.get(y,0) for y in range(1999,2027)]
+data={'families':g['families'],'genres':g['genres'],'songs':songs,'hist':hist}
 tpl=open('src/index.html',encoding='utf8').read()
 open('index.html','w',encoding='utf8').write(tpl.replace('/*DATA*/null',json.dumps(data,ensure_ascii=False,separators=(',',':'))))
 
