@@ -1,10 +1,12 @@
-import json,glob,re,os,openpyxl
+import json,glob,re,os,openpyxl,subprocess,sys
+subprocess.run([sys.executable,'-I','tools/covers.py'],check=False)
 L=lambda p:json.load(open(p,encoding='utf8'))
 chart_full={x['position']['current']:x for x in L('data/chart26.json')['positions']}
 chart={r:x['track'] for r,x in chart_full.items()}
 years={r[0]:r[3] for r in openpyxl.load_workbook('data/top2000-2026.xlsx').active.iter_rows(min_row=3,values_only=True)}
 g=L('data/genres.json');desc=L('data/desc.json');en=L('data/en.json')
 apple=L('data/apple.json') if os.path.exists('data/apple.json') else {}
+covers_a=L('data/covers_apple.json') if os.path.exists('data/covers_apple.json') else {}
 cls={}
 for f in sorted(glob.glob('data/classified/part*.json')): cls.update(L(f))
 ids={x['id'] for x in g['genres']}
@@ -19,6 +21,7 @@ for r in range(1,2001):
     title=re.sub(r'\s*\((Albumversie|Single versie|Singleversie)\)','',t['title'])
     cover=(t.get('coverUrl') or '').split('?')[0].replace('https://npo-artistdb.b-cdn.net/images/','')
     pv=(t.get('previewUrl') or '').split('?')[0];pv=('S'+pv.split('/')[-1]) if 'scdn.co' in pv else pv.replace('https://assets.stemtool.npox.nl/audio/','')
+    if not cover: cover=covers_a.get(str(r),'').replace('/200x200bb','/120x120bb')
     a=apple.get(str(r)) or 0
     bt=t_=None
     iso=chart_full[r]['broadcastTime'];tm=(int(iso[8:10])-25)*1440+int(iso[11:13])*60+int(iso[14:16])

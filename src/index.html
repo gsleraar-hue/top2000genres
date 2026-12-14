@@ -220,7 +220,7 @@ const hm=(t,sep)=>{const m=t%1440;return Math.floor(m/60)+sep+String(m%60).padSt
 const when=s=>{const d=Math.floor(s.t/1440);return DAYS[lang][dayOf(d)]+' '+(25+d)+' '+(lang==='en'?'Dec':'dec')+' · '+hm(s.t,lang==='en'?':':'.')+(lang==='en'?'':' uur')};
 const gN=g=>lang==='en'?g.en.n:g.nl, gD=g=>lang==='en'?g.en.d:g.d, gP=g=>lang==='en'?g.en.p:g.place, fN=f=>lang==='en'?f.en:f.nl;
 const MUSIC='https://npo-artistdb.b-cdn.net/images/',AUD='https://assets.stemtool.npox.nl/audio/';
-const coverUrl=s=>s.cover?MUSIC+s.cover+'?width=96&height=96':'';
+const coverUrl=s=>s.cover?(s.cover.startsWith('http')?s.cover:MUSIC+s.cover+'?width=96&height=96'):'';
 const appleUrl=s=>s.apple?`https://music.apple.com/${lang==='en'?'gb':'nl'}/album/${s.apple[1]}?i=${s.apple[0]}`:`https://music.apple.com/${lang==='en'?'gb':'nl'}/search?term=${encodeURIComponent(s.artist+' '+s.title)}`;
 const fragUrl=s=>s.pv?(s.pv[0]==='S'?'https://p.scdn.co/mp3-preview/'+s.pv.slice(1)+'?cid=e10971e8edab41f8b0986464de19b8f3':AUD+s.pv):(s.apple&&s.apple[2])||'';
 const col=g=>FAM[G[g].f].color;
