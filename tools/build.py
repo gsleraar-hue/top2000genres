@@ -34,7 +34,14 @@ hist={}
 if os.path.exists('data/history.json'):
     for r,v in json.load(open('data/history.json')).items():
         m=dict(v);hist[r]=[m.get(y,0) for y in range(1999,2027)]
-data={'families':g['families'],'genres':g['genres'],'songs':songs,'hist':hist}
+who={}
+if os.path.exists('data/gender/all.json'):
+    wm=json.load(open('data/gender/all.json',encoding='utf8'));raw=L('data/raw.json')
+    for r in range(1,2001):
+        w=wm.get(raw[str(r)][1])
+        if w: who[str(r)]={'solo':'s','duo':'d','groep':'g'}[w[0]]+w[1]
+    print('who',len(who))
+data={'families':g['families'],'genres':g['genres'],'songs':songs,'hist':hist,'who':who}
 tpl=open('src/index.html',encoding='utf8').read()
 open('index.html','w',encoding='utf8').write(tpl.replace('/*DATA*/null',json.dumps(data,ensure_ascii=False,separators=(',',':'))))
 

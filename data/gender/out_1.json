@@ -1,0 +1,822 @@
+{
+"10cc": [
+"groep",
+"m"
+],
+"2Pac ft. Dr. Dre": [
+"duo",
+"m"
+],
+"ABBA": [
+"groep",
+"g"
+],
+"Adele": [
+"solo",
+"v"
+],
+"Alain Clark": [
+"solo",
+"m"
+],
+"Alderliefste & Paul de Leeuw": [
+"duo",
+"m"
+],
+"Alice In Chains": [
+"groep",
+"m"
+],
+"America": [
+"groep",
+"m"
+],
+"Andrea Bocelli & Giorgia": [
+"duo",
+"g"
+],
+"André Hazes & Paul de Leeuw": [
+"duo",
+"m"
+],
+"Anouk": [
+"solo",
+"v"
+],
+"Armand": [
+"solo",
+"m"
+],
+"Avicii": [
+"solo",
+"m"
+],
+"B.B. King": [
+"solo",
+"m"
+],
+"BLØF ft. Geike": [
+"duo",
+"g"
+],
+"Barbara Pravi": [
+"solo",
+"v"
+],
+"Barry White": [
+"solo",
+"m"
+],
+"Ben E. King": [
+"solo",
+"m"
+],
+"Bente & BLØF": [
+"duo",
+"g"
+],
+"Beyoncé": [
+"solo",
+"v"
+],
+"Billy Idol": [
+"solo",
+"m"
+],
+"Black Sabbath": [
+"groep",
+"m"
+],
+"Blue Öyster Cult": [
+"groep",
+"m"
+],
+"Boh Foi Toch": [
+"groep",
+"m"
+],
+"Bonnie Tyler": [
+"solo",
+"v"
+],
+"Brainbox": [
+"groep",
+"m"
+],
+"Bruce Hornsby & The Range": [
+"groep",
+"m"
+],
+"Buena Vista Social Club": [
+"groep",
+"g"
+],
+"Carole King": [
+"solo",
+"v"
+],
+"Chappell Roan": [
+"solo",
+"v"
+],
+"Cher": [
+"solo",
+"v"
+],
+"Chris Rea": [
+"solo",
+"m"
+],
+"Christina Aguilera": [
+"solo",
+"v"
+],
+"Clannad & Bono": [
+"duo",
+"g"
+],
+"Cock Robin": [
+"groep",
+"g"
+],
+"Coldplay, Little Simz, Burna…": [
+"groep",
+"g"
+],
+"Crash Test Dummies": [
+"groep",
+"m"
+],
+"Crosby, Stills, Nash & Young": [
+"groep",
+"m"
+],
+"Cutting Crew": [
+"groep",
+"m"
+],
+"D. Bowie & P. Metheny Group": [
+"duo",
+"m"
+],
+"Daft Punk ft. J. Casablancas": [
+"duo",
+"m"
+],
+"Danny Vera": [
+"solo",
+"m"
+],
+"David Bowie": [
+"solo",
+"m"
+],
+"De Dijk": [
+"groep",
+"m"
+],
+"De Staat": [
+"groep",
+"m"
+],
+"Depeche Mode": [
+"groep",
+"m"
+],
+"Dido": [
+"solo",
+"v"
+],
+"Diggy Dex & Vali": [
+"duo",
+"m"
+],
+"Djo": [
+"solo",
+"m"
+],
+"Don McLean": [
+"solo",
+"m"
+],
+"Dr. Dre ft. Snoop Dogg": [
+"duo",
+"m"
+],
+"Duncan Browne": [
+"solo",
+"m"
+],
+"Eagles": [
+"groep",
+"m"
+],
+"Ed Sheeran": [
+"solo",
+"m"
+],
+"Eefje de Visser": [
+"solo",
+"v"
+],
+"Elton John": [
+"solo",
+"m"
+],
+"Emerson, Lake & Palmer": [
+"groep",
+"m"
+],
+"Emma Heesters": [
+"solo",
+"v"
+],
+"Eric Clapton": [
+"solo",
+"m"
+],
+"Europe": [
+"groep",
+"m"
+],
+"Extreme": [
+"groep",
+"m"
+],
+"Fatboy Slim": [
+"solo",
+"m"
+],
+"Fleetwood Mac": [
+"groep",
+"g"
+],
+"Florence + The Machine": [
+"solo",
+"v"
+],
+"Fools Garden": [
+"groep",
+"m"
+],
+"Frank Ocean": [
+"solo",
+"m"
+],
+"Franz Ferdinand": [
+"groep",
+"m"
+],
+"Gary Moore": [
+"solo",
+"m"
+],
+"George Harrison": [
+"solo",
+"m"
+],
+"George Michael & Mary J. Blige": [
+"duo",
+"g"
+],
+"Gigi D'agostino": [
+"solo",
+"m"
+],
+"Glen Hansard & M. Irglova": [
+"duo",
+"g"
+],
+"Golden Earrings": [
+"groep",
+"m"
+],
+"Grace Jones": [
+"solo",
+"v"
+],
+"Guns N' Roses": [
+"groep",
+"m"
+],
+"HUNTR/X": [
+"groep",
+"v"
+],
+"Harrie Jekkers": [
+"solo",
+"m"
+],
+"Henk Westbroek": [
+"solo",
+"m"
+],
+"Herman Brood & H. Vrienten": [
+"duo",
+"m"
+],
+"Hermes House Band": [
+"groep",
+"g"
+],
+"House Of Pain": [
+"groep",
+"m"
+],
+"Iggy Pop & Kate Pierson": [
+"duo",
+"g"
+],
+"Iron Butterfly": [
+"groep",
+"m"
+],
+"Jackson Browne": [
+"solo",
+"m"
+],
+"Jamie Miller": [
+"solo",
+"m"
+],
+"Janis Joplin": [
+"solo",
+"v"
+],
+"Jean Michel Jarre": [
+"solo",
+"m"
+],
+"Jenny Arean & Frans Halsema": [
+"duo",
+"g"
+],
+"Joe Cocker": [
+"solo",
+"m"
+],
+"John Denver & P. Domingo": [
+"duo",
+"m"
+],
+"John Lennon": [
+"solo",
+"m"
+],
+"Jonathan Jeremiah": [
+"solo",
+"m"
+],
+"Joy Division": [
+"groep",
+"m"
+],
+"K3": [
+"groep",
+"v"
+],
+"Kansas": [
+"groep",
+"m"
+],
+"Kate Bush": [
+"solo",
+"v"
+],
+"Kendrick Lamar": [
+"solo",
+"m"
+],
+"Khruangbin & Leon Bridges": [
+"groep",
+"g"
+],
+"Kings Of Leon": [
+"groep",
+"m"
+],
+"Kraftwerk": [
+"groep",
+"m"
+],
+"LP": [
+"solo",
+"v"
+],
+"Lady Gaga & Bruno Mars": [
+"duo",
+"g"
+],
+"Lauren Daigle": [
+"solo",
+"v"
+],
+"Leonard Cohen": [
+"solo",
+"m"
+],
+"Lex Uiting": [
+"solo",
+"m"
+],
+"Linkin Park & Jay-Z": [
+"duo",
+"m"
+],
+"Little River Band": [
+"groep",
+"m"
+],
+"Lorde": [
+"solo",
+"v"
+],
+"Lucifer": [
+"groep",
+"g"
+],
+"Lynyrd Skynyrd": [
+"groep",
+"m"
+],
+"MGMT": [
+"duo",
+"m"
+],
+"Maarten van Roozendaal": [
+"solo",
+"m"
+],
+"Manic Street Preachers": [
+"groep",
+"m"
+],
+"Marco Schuitmaker": [
+"solo",
+"m"
+],
+"Mark & Clark Band": [
+"groep",
+"m"
+],
+"Maroon 5": [
+"groep",
+"m"
+],
+"Mary J. Blige & U2": [
+"duo",
+"g"
+],
+"Meat Loaf": [
+"solo",
+"m"
+],
+"Melissa Etheridge": [
+"solo",
+"v"
+],
+"Michael Jackson": [
+"solo",
+"m"
+],
+"Midnight Oil": [
+"groep",
+"m"
+],
+"Mike Oldfield & Maggie Reilly": [
+"duo",
+"g"
+],
+"Motorhead": [
+"groep",
+"m"
+],
+"Muse": [
+"groep",
+"m"
+],
+"Natasha Bedingfield": [
+"solo",
+"v"
+],
+"Neil Young": [
+"solo",
+"m"
+],
+"Niall Horan": [
+"solo",
+"m"
+],
+"Nickelback": [
+"groep",
+"m"
+],
+"Nirvana": [
+"groep",
+"m"
+],
+"Norah Jones": [
+"solo",
+"v"
+],
+"OMD": [
+"duo",
+"m"
+],
+"Olivia Rodrigo": [
+"solo",
+"v"
+],
+"OutKast": [
+"duo",
+"m"
+],
+"Ozzy Osbourne": [
+"solo",
+"m"
+],
+"P. de Leeuw & S. Kleinsma": [
+"duo",
+"g"
+],
+"Passenger": [
+"solo",
+"m"
+],
+"Paul Elstak": [
+"solo",
+"m"
+],
+"Paul Simon": [
+"solo",
+"m"
+],
+"Pet Shop Boys": [
+"duo",
+"m"
+],
+"Peter Maffay": [
+"solo",
+"m"
+],
+"Phil Collins": [
+"solo",
+"m"
+],
+"Placebo": [
+"groep",
+"m"
+],
+"Pommelien Thijs & Meau": [
+"duo",
+"v"
+],
+"Prince": [
+"solo",
+"m"
+],
+"Queen": [
+"groep",
+"m"
+],
+"R.E.M.": [
+"groep",
+"m"
+],
+"ROSALÍA ft. Björk & Y. Tumor": [
+"groep",
+"x"
+],
+"Rage Against The Machine": [
+"groep",
+"m"
+],
+"Rammstein": [
+"groep",
+"m"
+],
+"René Karst": [
+"solo",
+"m"
+],
+"Rihanna ft. Mikky Ekko": [
+"duo",
+"g"
+],
+"Robert Long": [
+"solo",
+"m"
+],
+"Robin S": [
+"solo",
+"v"
+],
+"Ronan Keating": [
+"solo",
+"m"
+],
+"Roxy Music": [
+"groep",
+"m"
+],
+"Rutger van Barneveld": [
+"solo",
+"m"
+],
+"Sade": [
+"groep",
+"g"
+],
+"Santana": [
+"groep",
+"m"
+],
+"Sef": [
+"solo",
+"m"
+],
+"Sienna Spiro": [
+"solo",
+"v"
+],
+"Simply Red": [
+"groep",
+"m"
+],
+"Slayer": [
+"groep",
+"m"
+],
+"Sniff 'n The Tears": [
+"groep",
+"m"
+],
+"Sombr": [
+"solo",
+"m"
+],
+"Spandau Ballet": [
+"groep",
+"m"
+],
+"Split Enz": [
+"groep",
+"m"
+],
+"Stef Bos": [
+"solo",
+"m"
+],
+"Stevie Nicks": [
+"solo",
+"v"
+],
+"Stone Temple Pilots": [
+"groep",
+"m"
+],
+"Survivor": [
+"groep",
+"m"
+],
+"Suzanne Vega": [
+"solo",
+"v"
+],
+"Talk Talk": [
+"groep",
+"m"
+],
+"Tavares": [
+"groep",
+"m"
+],
+"Temple Of The Dog": [
+"groep",
+"m"
+],
+"The Amazing Stroopwafels": [
+"groep",
+"m"
+],
+"The Bangles": [
+"groep",
+"v"
+],
+"The Black Eyed Peas": [
+"groep",
+"g"
+],
+"The Boxer Rebellion": [
+"groep",
+"m"
+],
+"The Clash": [
+"groep",
+"m"
+],
+"The Cure": [
+"groep",
+"m"
+],
+"The Gathering": [
+"groep",
+"g"
+],
+"The Killers": [
+"groep",
+"m"
+],
+"The National": [
+"groep",
+"m"
+],
+"The Pogues": [
+"groep",
+"m"
+],
+"The Prodigy": [
+"groep",
+"m"
+],
+"The Script": [
+"groep",
+"m"
+],
+"The Strokes": [
+"groep",
+"m"
+],
+"The The": [
+"groep",
+"m"
+],
+"The War On Drugs ft. Lucius": [
+"groep",
+"g"
+],
+"The Weeknd ft. Daft Punk": [
+"groep",
+"m"
+],
+"Thin Lizzy": [
+"groep",
+"m"
+],
+"Tom Jones": [
+"solo",
+"m"
+],
+"Toontje Lager": [
+"solo",
+"m"
+],
+"Train": [
+"groep",
+"m"
+],
+"Twenty One Pilots": [
+"duo",
+"m"
+],
+"UB40": [
+"groep",
+"m"
+],
+"Valensia": [
+"solo",
+"m"
+],
+"Vance Joy": [
+"solo",
+"m"
+],
+"Venice": [
+"groep",
+"m"
+],
+"Wham!": [
+"duo",
+"m"
+],
+"Whitney Houston": [
+"solo",
+"v"
+],
+"Within Temptation": [
+"groep",
+"g"
+],
+"Yann Tiersen": [
+"solo",
+"m"
+],
+"ZZ Top": [
+"groep",
+"m"
+],
+"Zucchero": [
+"solo",
+"m"
+]
+}
