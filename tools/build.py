@@ -1,16 +1,29 @@
-import json,glob,sys
+import json,glob,re,os,openpyxl
 L=lambda p:json.load(open(p,encoding='utf8'))
-raw=L('data/raw.json');g=L('data/genres.json');desc=L('data/desc.json')
+chart={x['position']['current']:x['track'] for x in L('data/chart26.json')['positions']}
+years={r[0]:r[3] for r in openpyxl.load_workbook('data/top2000-2026.xlsx').active.iter_rows(min_row=3,values_only=True)}
+g=L('data/genres.json');desc=L('data/desc.json');en=L('data/en.json')
+apple=L('data/apple.json') if os.path.exists('data/apple.json') else {}
 cls={}
 for f in sorted(glob.glob('data/classified/part*.json')): cls.update(L(f))
 ids={x['id'] for x in g['genres']}
-songs=[];miss=[]
+songs=[];miss=[];yfix=0
 for r in range(1,2001):
-    c=cls.get(str(r))
+    c=cls.get(str(r));t=chart[r]
     if not c or c[0] not in ids: miss.append(r);continue
-    t,a=raw[str(r)];songs.append([r,t,a,c[0],int(c[1]),c[2]])
-print('songs',len(songs),'missing',len(miss),miss[:20])
-for x in g['genres']: x['d']=desc[x['id']]
+    y=int(years.get(r) or c[1]); yfix+=(y!=c[1])
+    title=re.sub(r'\s*\((Albumversie|Single versie|Singleversie)\)','',t['title'])
+    cover=(t.get('coverUrl') or '').split('?')[0].replace('https://npo-artistdb.b-cdn.net/images/','')
+    pv=(t.get('previewUrl') or '').split('?')[0].replace('https://assets.stemtool.npox.nl/audio/','')
+    a=apple.get(str(r)) or 0
+    songs.append([r,title,t['artist'],c[0],y,c[2],cover,pv,a])
+print('songs',len(songs),'missing',len(miss),'years corrected',yfix,'previews',sum(1 for s in songs if s[7]),'apple',sum(1 for s in songs if s[8]))
+for x in g['genres']:
+    x['d']=desc[x['id']];e=en['g'][x['id']];x['en']={'n':e[0],'p':e[1],'d':e[2]}
+for f in g['families']: f['en']=en['fam'][f['id']]
 data={'families':g['families'],'genres':g['genres'],'songs':songs}
 tpl=open('src/index.html',encoding='utf8').read()
 open('index.html','w',encoding='utf8').write(tpl.replace('/*DATA*/null',json.dumps(data,ensure_ascii=False,separators=(',',':'))))
+
+if os.path.exists('src/poster.html'):
+    open('poster.html','w',encoding='utf8').write(open('src/poster.html',encoding='utf8').read().replace('/*DATA*/null',json.dumps(data,ensure_ascii=False,separators=(',',':'))))

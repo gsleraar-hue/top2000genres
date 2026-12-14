@@ -14,7 +14,7 @@
 html,body{margin:0;height:100%;background:#121110;color:#EDE9E1;font:400 14px/1.5 var(--body);overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-#app{display:grid;grid-template-rows:56px auto auto 1fr auto;height:100%}
+#app{display:grid;grid-template-rows:56px auto auto minmax(0,1fr) auto auto;height:100%}
 header{display:flex;align-items:center;gap:24px;padding:0 20px;background:var(--ink);color:#fff;border-bottom:3px solid var(--yellow)}
 .brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
 .brand b{font:600 20px/1 var(--display);letter-spacing:.03em;text-transform:uppercase}
@@ -94,24 +94,45 @@ footer .n{color:var(--dim);font:11px var(--mono);letter-spacing:.06em;text-trans
 .node circle{stroke:#121110;stroke-width:2}
 .node text{font:500 12px var(--body);fill:#D9D5CC;paint-order:stroke;stroke:#121110;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 @media(max-width:900px){nav button{padding:9px 8px;font-size:11px}.brand span{display:none}#q input{width:130px}#panel{top:auto;height:62%;width:100%;border-left:0;border-top:4px solid var(--yellow);transform:translateY(100%)}#panel.open{transform:none}footer{grid-template-columns:auto auto 1fr}footer .n{display:none}}
+#lang{font:12px/1 var(--mono);letter-spacing:.06em;border:1px solid #3A3833;background:none;color:#D9D5CC;padding:9px 10px;border-radius:3px}
+#lang:hover{border-color:var(--yellow);color:#fff}
+.song .cv{width:44px;height:44px;border-radius:4px;border:0;background:#ddd center/cover;position:relative;padding:0;color:#fff;overflow:hidden}
+.song .cv span{position:absolute;inset:0;display:grid;place-items:center;background:#0006;font-size:13px;opacity:0;transition:opacity .15s}
+.song .cv:hover span,.song.now .cv span{opacity:1}
+.song .cv:disabled{opacity:.55;cursor:default}
+.song{grid-template-columns:44px 1fr auto!important;align-items:center!important;gap:10px!important}
+.song.now{background:#00000010;margin:0 -8px;padding:8px;border-radius:3px}
+a.am{display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;text-decoration:none;border-radius:999px;padding:6px 7px;font:600 11px/1 var(--body);white-space:nowrap}
+a.am:hover{background:var(--red)}
+a.am.big{padding:8px 12px 8px 10px;font-size:12px}
+a.am.big svg{width:15px;height:15px}
+#player{display:none;grid-template-columns:44px auto minmax(120px,320px) 1fr auto;align-items:center;gap:14px;padding:8px 18px;background:#232120;border-top:1px solid #2A2825}
+#player.on{display:grid}
+#pc{width:44px;height:44px;border-radius:4px;background:#333 center/cover}
+#pp{width:40px;height:40px;border-radius:50%;border:0;background:var(--yellow);color:var(--ink);font-size:15px;font-weight:700}
+.pi{min-width:0}.pi b{display:block;font:600 15px/1.2 var(--display);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.pi span{font:11px/1.3 var(--mono);color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pbar{accent-color:var(--yellow);width:100%}
+@media(max-width:900px){#player{grid-template-columns:44px auto 1fr auto}#pbar{display:none}}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
-  <div class="brand"><div class="logo">2000</div><b>Top 2000<i>.</i>kaart</b><span>Radio 2 · editie 2026</span></div>
+  <div class="brand"><div class="logo">2000</div><b>Top 2000<i>.</i>kaart</b><span id="bsub">Radio 2 · editie 2026</span></div>
   <nav id="views">
     <button data-v="tree" class="on">Stamboom</button>
     <button data-v="world">Wereld</button>
     <button data-v="mosaic">Hitlijst</button>
     <button data-v="years">Jaren</button>
   </nav>
+  <button id="lang" title="Language / Taal">EN</button>
   <div id="q"><input id="qi" placeholder="Zoek nummer, artiest of genre" autocomplete="off"><div id="res"></div></div>
 </header>
 <div class="sub">
-  <div><h1>Genrekaart</h1><p>Klik een genre · volg de lijnen · speel af</p></div>
+  <div><h1 id="h1">Genrekaart</h1><p id="sub">Klik een genre · volg de lijnen · speel af</p></div>
   <div class="sp"></div>
-  <label>Toon <input id="rank" type="range" min="1" max="8" step="1" value="8"><span id="rankv">alle 2000</span></label>
+  <label><span id="lshow">Toon</span> <input id="rank" type="range" min="1" max="8" step="1" value="8"><span id="rankv">alle 2000</span></label>
 </div>
 <div class="fam" id="fam"></div>
 <main>
@@ -121,6 +142,7 @@ footer .n{color:var(--dim);font:11px var(--mono);letter-spacing:.06em;text-trans
   <div class="hint" id="hint"></div>
   <aside id="panel"></aside>
 </main>
+<div id="player"><div id="pc"></div><button id="pp">▶</button><div class="pi"><b id="pt"></b><span id="pa"></span></div><input id="pbar" type="range" min="0" max="1000" value="0"><a id="pam" class="am big" target="_blank" rel="noopener"></a></div>
 <footer>
   <button id="play">▶ Speel de geschiedenis af</button>
   <span id="yv">2026</span>
@@ -133,13 +155,32 @@ footer .n{color:var(--dim);font:11px var(--mono);letter-spacing:.06em;text-trans
 const D=/*DATA*/null;
 const FAM=Object.fromEntries(D.families.map((f,i)=>[f.id,{...f,i}]));
 const G=Object.fromEntries(D.genres.map(g=>[g.id,g]));
-const S=D.songs.map(s=>({rank:s[0],title:s[1],artist:s[2],g:s[3],year:s[4],cc:s[5]}));
+const S=D.songs.map(s=>({rank:s[0],title:s[1],artist:s[2],g:s[3],year:s[4],cc:s[5],cover:s[6],pv:s[7],apple:s[8]||null}));
 const RANKS=[10,50,100,250,500,1000,1500,2000];
 D.genres.forEach(g=>{g.kids=[];});
 D.genres.forEach(g=>g.from.forEach(p=>G[p].kids.push(g.id)));
 const state={view:'tree',sel:null,song:null,rankMax:2000,off:new Set(),cursor:2026,playing:false,matches:null};
 const stage=d3.select('#stage'),tip=d3.select('#tip');
 const $=s=>document.querySelector(s);
+let lang=localStorage.getItem('t2k-lang')||((navigator.language||'nl').startsWith('nl')?'nl':'en');
+const T={
+ views:{nl:['Stamboom','Wereld','Hitlijst','Jaren'],en:['Family tree','World','The list','Years']},
+ ph:{nl:'Zoek nummer, artiest of genre',en:'Search song, artist or genre'},
+ sub:{nl:'Klik een genre · volg de lijnen · speel af',en:'Click a genre · follow the lines · play it back'},
+ h1:{nl:'Genrekaart',en:'Genre map'},show:{nl:'Toon',en:'Show'},all:{nl:'alle 2000',en:'all 2000'},top:{nl:'top ',en:'top '},
+ play:{nl:'▶ Speel de geschiedenis af',en:'▶ Play back the history'},pause:{nl:'❚❚ Pauze',en:'❚❚ Pause'},
+ hint:{tree:{nl:'Klik een genre · de lijnen laten zien waar het vandaan komt',en:'Click a genre · lines show where it came from'},world:{nl:'Waar elk genre ontstond · klik een genre',en:'Where each genre emerged · click a genre'},mosaic:{nl:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',en:'Every dot is a song: 1 top left, 2000 bottom right'},years:{nl:'Elk nummer in het jaar dat het uitkwam',en:'Every song in the year it was released'}},
+ songs:{nl:'nummers',en:'songs'},genres:{nl:'genres',en:'genres'},emerged:{nl:'ontstaan',en:'emerged'},best:{nl:'hoogste plek',en:'highest rank'},avg:{nl:'gem. jaar',en:'avg. year'},most:{nl:'Meest',en:'Most'},
+ from:{nl:'Komt voort uit',en:'Grew out of'},to:{nl:'Leidde tot',en:'Led to'},dec:{nl:'Per decennium',en:'Per decade'},inlist:{nl:'Nummers in de lijst',en:'Songs in the list'},none:{nl:'Geen nummers in deze selectie.',en:'No songs in this selection.'},
+ genre:{nl:'genre',en:'genre'},nothing:{nl:'Niets gevonden',en:'Nothing found'},more:{nl:'meer, gemarkeerd op de kaart',en:'more, highlighted on the map'},
+ apple:{nl:'Luister op Apple Music',en:'Listen on Apple Music'},nofrag:{nl:'Geen fragment beschikbaar',en:'No preview available'},zin:{nl:'Inzoomen',en:'Zoom in'},zout:{nl:'Uitzoomen',en:'Zoom out'},zfit:{nl:'Passend maken',en:'Fit'},
+ sub2:{nl:'Radio 2 · editie 2026',en:'Radio 2 · 2026 edition'},pickp:{nl:'Kies een nummer om te beluisteren',en:'Pick a song to listen'}};
+const tr=k=>T[k][lang];
+const gN=g=>lang==='en'?g.en.n:g.nl, gD=g=>lang==='en'?g.en.d:g.d, gP=g=>lang==='en'?g.en.p:g.place, fN=f=>lang==='en'?f.en:f.nl;
+const MUSIC='https://npo-artistdb.b-cdn.net/images/',AUD='https://assets.stemtool.npox.nl/audio/';
+const coverUrl=s=>s.cover?MUSIC+s.cover+'?width=96&height=96':'';
+const appleUrl=s=>s.apple?`https://music.apple.com/${lang==='en'?'gb':'nl'}/album/${s.apple[1]}?i=${s.apple[0]}`:`https://music.apple.com/${lang==='en'?'gb':'nl'}/search?term=${encodeURIComponent(s.artist+' '+s.title)}`;
+const fragUrl=s=>s.pv?AUD+s.pv:(s.apple&&s.apple[2])||'';
 const col=g=>FAM[G[g].f].color;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function visSongs(){return S.filter(s=>s.rank<=state.rankMax&&!state.off.has(G[s.g].f))}
@@ -150,23 +191,33 @@ const yy=d3.scaleLinear().domain([1700,1900,1930,1950,1970,1990,2012,2026]).rang
 
 /* ---------- tools ---------- */
 const famBox=d3.select('#fam').selectAll('button').data(D.families).join('button')
- .style('--c',f=>f.color).html(f=>`<i style="background:${f.color}"></i>${f.nl}`)
+ .style('--c',f=>f.color).html(f=>`<i style="background:${f.color}"></i>${fN(f)}`)
  .on('click',(e,f)=>{state.off.has(f.id)?state.off.delete(f.id):state.off.add(f.id);famBox.classed('off',d=>state.off.has(d.id));refresh()});
-$('#rank').oninput=e=>{state.rankMax=RANKS[e.target.value-1];$('#rankv').textContent=state.rankMax==2000?'alle 2000':'top '+state.rankMax;C=counts();refresh()};
+$('#rank').oninput=e=>{state.rankMax=RANKS[e.target.value-1];rankLabel();C=counts();refresh()};
 document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 const zs=k=>()=>d3.select('#stage svg').transition().duration(250).call(zoomB.scaleBy,k);
 $('#zin').onclick=zs(1.5);$('#zout').onclick=zs(1/1.5);$('#zfit').onclick=()=>{zk=null;d3.select('#stage svg').transition().duration(300).call(zoomB.transform,d3.zoomIdentity)};
 $('#year').oninput=e=>{stopPlay();state.cursor=+e.target.value;paintYear()};
 $('#play').onclick=()=>state.playing?stopPlay():startPlay();
 let timer;
-function startPlay(){if(state.view!=='tree'&&state.view!=='world')setView('tree');state.playing=true;$('#play').textContent='❚❚ Pauze';if(state.cursor>=2026)state.cursor=1700;
+function startPlay(){if(state.view!=='tree'&&state.view!=='world')setView('tree');state.playing=true;$('#play').textContent=tr('pause');if(state.cursor>=2026)state.cursor=1700;
  let last=performance.now();timer=d3.timer(t=>{const dt=t-last;last=t;const yrs=yy.domain();
   const p=yy(state.cursor)+dt/26000;if(p>=1){state.cursor=2026;stopPlay()}else state.cursor=Math.round(yy.invert(p));paintYear()})}
-function stopPlay(){state.playing=false;$('#play').textContent='▶ Speel de geschiedenis af';timer&&timer.stop()}
+function stopPlay(){state.playing=false;$('#play').textContent=tr('play');timer&&timer.stop()}
 function paintYear(){$('#year').value=state.cursor;$('#yv').textContent=state.cursor;$('#yearbig').textContent=state.cursor;applyState()}
+function rankLabel(){$('#rankv').textContent=state.rankMax==2000?tr('all'):tr('top')+state.rankMax}
 function setView(v){state.view=v;zk=null;document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- $('#hint').textContent={tree:'Klik een genre · de lijnen laten zien waar het vandaan komt',world:'Waar elk genre ontstond · klik een genre',mosaic:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',years:'Elk nummer in het jaar dat het uitkwam'}[v];
+ $('#hint').textContent=tr('hint')? '':'';$('#hint').textContent=T.hint[v][lang];
  build()}
+function applyLang(){document.documentElement.lang=lang;$('#lang').textContent=lang==='nl'?'EN':'NL';
+ document.querySelectorAll('#views button').forEach((b,i)=>b.textContent=T.views[lang][i]);
+ $('#qi').placeholder=tr('ph');$('#sub').textContent=tr('sub');$('#h1').textContent=tr('h1');$('#lshow').textContent=tr('show');$('#bsub').textContent=tr('sub2');
+ $('#zin').title=tr('zin');$('#zout').title=tr('zout');$('#zfit').title=tr('zfit');$('#pam').innerHTML=APPLE_I+'<span>Apple Music</span>';
+ $('#play').textContent=state.playing?tr('pause'):tr('play');rankLabel();
+ famBox.html(f=>`<i style="background:${f.color}"></i>${fN(f)}`);
+ if(state.sel)openGenre(state.sel);else if(state.song)openGenre(state.song.g,state.song);
+ setView(state.view)}
+$('#lang').onclick=()=>{lang=lang==='nl'?'en':'nl';localStorage.setItem('t2k-lang',lang);applyLang();qi.oninput()};
 function refresh(){C=counts();build(true)}
 
 /* ---------- build ---------- */
@@ -181,7 +232,7 @@ function build(keep){size();stage.selectAll('*').remove();
  if(geoV){zoomB=d3.zoom().scaleExtent([.8,8]).on('zoom',e=>{root.attr('transform',e.transform);tip.style('display','none')});svg.classed('zoomable',true).call(zoomB).on('dblclick.zoom',null);
   if(zk){svg.call(zoomB.transform,zk)}
   zoomB.on('end.keep',e=>{zk=e.transform})}
- applyState();$('#cnt').textContent=visSongs().length+' nummers · '+D.genres.filter(g=>C[g.id]).length+' genres'}
+ applyState();$('#cnt').textContent=visSongs().length+' '+tr('songs')+' · '+D.genres.filter(g=>C[g.id]).length+' '+tr('genres')}
 
 function layoutNodes(posFn){nodes=D.genres.filter(g=>!state.off.has(g.f)).map(g=>({...g,r:R(g)}));return nodes}
 function edgesFor(){const ids=new Set(nodes.map(n=>n.id));edges=[];nodes.forEach(n=>n.from.forEach(p=>{if(ids.has(p))edges.push({s:p,t:n.id})}))}
@@ -196,7 +247,7 @@ function tree(svg,root){
  // lanes
  const lg=root.append('g');
  fams.forEach((f,i)=>{lg.append('rect').attr('x',-2000).attr('y',top+i*laneH).attr('width',W+4000).attr('height',laneH).attr('fill',i%2?'#1A1917':'#161514');
-  const parts=f.nl.split(/ (?=&)|, /);const t=lg.append('text').attr('class','lane-l').attr('fill',f.color).attr('y',top+i*laneH+laneH/2-(parts.length-1)*6+4);parts.forEach((q,j)=>t.append('tspan').attr('x',14).attr('dy',j?13:0).text(q))});
+  const parts=fN(f).split(/ (?=&)|, /);const t=lg.append('text').attr('class','lane-l').attr('fill',f.color).attr('y',top+i*laneH+laneH/2-(parts.length-1)*6+4);parts.forEach((q,j)=>t.append('tspan').attr('x',14).attr('dy',j?13:0).text(q))});
  const ticks=[1700,1900,1930,1950,1960,1970,1980,1990,2000,2010,2020];
  const ax=root.append('g').attr('class','axis');
  ticks.forEach(t=>{ax.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',top-8).attr('y2',top+fams.length*laneH).attr('stroke-dasharray','2 5');
@@ -229,9 +280,9 @@ function drawGraph(root,pathFn,faint){
   .attr('d',d=>pathFn(m[d.s],m[d.t])).attr('stroke',d=>FAM[m[d.t].f].color).attr('stroke-width',1.4).attr('opacity',faint?.22:.2);
  const nd=root.append('g').selectAll('g').data(nodes).join('g').attr('class','node').attr('data-id',d=>d.id).attr('transform',d=>`translate(${d.x},${d.y})`)
   .on('click',(e,d)=>{e.stopPropagation();select(d.id)})
-  .on('mousemove',(e,d)=>showTip(e,`<b>${d.nl}</b><span>${d.y0||d.y} · ${d.place} · ${C[d.id]||0} nummers</span>`)).on('mouseleave',hideTip);
+  .on('mousemove',(e,d)=>showTip(e,`<b>${gN(d)}</b><span>${d.y0||d.y} · ${gP(d)} · ${C[d.id]||0} ${tr('songs')}</span>`)).on('mouseleave',hideTip);
  nd.append('circle').attr('r',d=>d.r).attr('fill',d=>C[d.id]?FAM[d.f].color:'none').attr('fill-opacity',.85).attr('stroke',d=>FAM[d.f].color).attr('stroke-width',d=>C[d.id]?0:1.5);
- nd.append('text').attr('class','lbl').attr('y',d=>d.r+11).attr('text-anchor','middle').text(d=>d.nl.length>24?d.nl.split(/ (?:&|en) |, /)[0]:d.nl).style('display',d=>(C[d.id]||0)>=14?null:'none');
+ nd.append('text').attr('class','lbl').attr('y',d=>d.r+11).attr('text-anchor','middle').text(d=>{const n=gN(d);return n.length>24?n.split(/ (?:&|en|and) |, /)[0]:n}).style('display',d=>(C[d.id]||0)>=14?null:'none');
  d3.select('#stage svg').on('click',()=>{if(state.view==='tree'||state.view==='world')closePanel()});
 }
 
@@ -256,8 +307,8 @@ function dotView(svg,root){
  const rr=Math.max(1.5,dots.cell/2-.7);
  root.append('g').selectAll('circle').data(vs).join('circle').attr('class','dot').attr('cx',(d,i)=>pos[i][0]).attr('cy',(d,i)=>pos[i][1]).attr('r',rr)
   .attr('fill',d=>col(d.g)).style('cursor','pointer')
-  .on('mousemove',(e,d)=>showTip(e,`<b>${esc(d.title)}</b><span>${d.rank} · ${esc(d.artist)} · ${d.year}<br>${G[d.g].nl}</span>`)).on('mouseleave',hideTip)
-  .on('click',(e,d)=>{e.stopPropagation();pickSong(d)});
+  .on('mousemove',(e,d)=>showTip(e,`<b>${esc(d.title)}</b><span>${d.rank} · ${esc(d.artist)} · ${d.year}<br>${gN(G[d.g])}</span>`)).on('mouseleave',hideTip)
+  .on('click',(e,d)=>{e.stopPropagation();pickSong(d);playSong(d.rank)});
  d3.select('#stage svg').on('click',()=>{state.sel=null;state.song=null;closePanel();applyState()});
 }
 
@@ -277,25 +328,39 @@ function applyState(){
 function select(id){state.sel=id;state.song=null;openGenre(id);applyState()}
 function pickSong(s){state.song=s;state.sel=null;openGenre(s.g,s);applyState()}
 function closePanel(){$('#panel').classList.remove('open');state.sel=null;state.song=null;applyState()}
-function ytLink(s){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(s.artist+' '+s.title)}
-function songRow(s,hl){return `<div class="song${hl?' hl':''}"><span class="r">${s.rank}</span><span><b>${esc(s.title)}</b><em>${esc(s.artist)} · ${s.year}</em></span><a href="${ytLink(s)}" target="_blank" rel="noopener" title="Zoek op YouTube">▶</a></div>`}
+function songRow(s,hl){const cu=coverUrl(s),fr=fragUrl(s);
+ return `<div class="song${hl?' hl':''}" data-r="${s.rank}"><button class="cv" ${fr?`onclick="playSong(${s.rank})"`:'disabled'} title="${fr?'▶':tr('nofrag')}" style="${cu?`background-image:url('${cu}')`:''}"><span>${fr?'▶':''}</span></button><span><b>${esc(s.title)}</b><em>${s.rank} · ${esc(s.artist)} · ${s.year}</em></span><a class="am" href="${appleUrl(s)}" target="_blank" rel="noopener" title="${tr('apple')}">${APPLE_I}</a></div>`}
+const APPLE_I='<svg viewBox="0 0 24 24" width="14" height="14" fill="#fff" aria-hidden="true"><path d="M16 3v11.2a3.2 3.2 0 1 1-1.8-2.9V6.4l-6 1.3v8.5a3.2 3.2 0 1 1-1.8-2.9V5.6z"/></svg>';
 function openGenre(id,hlSong){
  const g=G[id],f=FAM[g.f];const all=S.filter(s=>s.g===id).sort((a,b)=>a.rank-b.rank);const shown=all.filter(s=>s.rank<=state.rankMax);
  const best=all[0];const yrs=d3.rollup(all,v=>v.length,s=>Math.floor(s.year/10)*10);
  const dec=[...yrs.keys()].sort();const mx=d3.max([...yrs.values()])||1;
- const bars=dec.length?`<h4>Per decennium</h4><div style="display:flex;gap:4px;align-items:flex-end;height:56px">${dec.map(d=>`<div class="dec" style="flex:0 0 34px;text-align:center"><div style="background:${f.color};height:${Math.max(3,yrs.get(d)/mx*40)}px;border-radius:3px 3px 0 0" title="${yrs.get(d)}"></div><small style="font:10px var(--mono);color:var(--soft)">${String(d).slice(2)}</small></div>`).join('')}</div>`:'';
- const link=a=>a.map(x=>`<button onclick="select('${x}')">${G[x].nl}</button>`).join('')||'<small style="color:var(--soft)">—</small>';
+ const bars=dec.length?`<h4>${tr('dec')}</h4><div style="display:flex;gap:4px;align-items:flex-end;height:56px">${dec.map(d=>`<div class="dec" style="flex:0 0 34px;text-align:center"><div style="background:${f.color};height:${Math.max(3,yrs.get(d)/mx*40)}px;border-radius:3px 3px 0 0" title="${yrs.get(d)}"></div><small style="font:10px var(--mono);color:var(--soft)">${String(d).slice(2)}</small></div>`).join('')}</div>`:'';
+ const link=a=>a.map(x=>`<button onclick="select('${x}')">${gN(G[x])}</button>`).join('')||'<small style="color:var(--soft)">—</small>';
  const arts=d3.rollups(all,v=>v.length,s=>s.artist).sort((a,b)=>b[1]-a[1]).slice(0,4).map(a=>a[0]+(a[1]>1?` (${a[1]})`:'')).join(' · ');
  $('#panel').innerHTML=`<div class="ph" style="background:${f.color}"><button class="x" onclick="closePanel()">×</button>
- <span class="chip">${f.nl}</span><h2>${g.nl}</h2><div class="meta">ontstaan ${g.y} · ${g.place}</div></div>
- <div class="pb"><p>${g.d}</p>
- <div class="big"><div>${all.length}<small>nummers</small></div><div>${best?best.rank:'–'}<small>hoogste plek</small></div><div>${all.length?Math.round(d3.mean(all,s=>s.year)):'–'}<small>gem. jaar</small></div></div>
- ${arts?`<div style="font-size:13px;color:var(--soft)">Meest: ${esc(arts)}</div>`:''}
- <h4>Komt voort uit</h4><div class="links">${link(g.from)}</div><h4>Leidde tot</h4><div class="links">${link(g.kids)}</div>${bars}
- <h4>Nummers in de lijst${shown.length<all.length?` (top ${state.rankMax})`:''}</h4><div class="songs">${shown.slice(0,300).map(s=>songRow(s,hlSong&&s.rank===hlSong.rank)).join('')||'<small style="color:var(--soft)">Geen nummers in deze selectie.</small>'}</div></div>`;
+ <span class="chip">${fN(f)}</span><h2>${gN(g)}</h2><div class="meta">${tr('emerged')} ${g.y} · ${gP(g)}</div></div>
+ <div class="pb"><p>${gD(g)}</p>
+ <div class="big"><div>${all.length}<small>${tr('songs')}</small></div><div>${best?best.rank:'–'}<small>${tr('best')}</small></div><div>${all.length?Math.round(d3.mean(all,s=>s.year)):'–'}<small>${tr('avg')}</small></div></div>
+ ${arts?`<div style="font-size:13px;color:var(--soft)">${tr('most')}: ${esc(arts)}</div>`:''}
+ <h4>${tr('from')}</h4><div class="links">${link(g.from)}</div><h4>${tr('to')}</h4><div class="links">${link(g.kids)}</div>${bars}
+ <h4>${tr('inlist')}${shown.length<all.length?` (top ${state.rankMax})`:''}</h4><div class="songs">${shown.slice(0,300).map(s=>songRow(s,hlSong&&s.rank===hlSong.rank)).join('')||`<small style="color:var(--soft)">${tr('none')}</small>`}</div></div>`;
  $('#panel').classList.add('open');$('#panel').scrollTop=0;
  if(hlSong){const h=$('#panel .hl');h&&h.scrollIntoView({block:'center'})}
 }
+/* ---------- player ---------- */
+const au=new Audio();au.preload='none';let cur=null;
+function playSong(r){const s=S.find(x=>x.rank===r);if(!s)return;cur=s;const fr=fragUrl(s);
+ $('#player').classList.add('on');$('#pc').style.backgroundImage=coverUrl(s)?`url('${coverUrl(s)}')`:'none';
+ $('#pt').textContent=s.title;$('#pa').textContent=s.rank+' · '+s.artist+' · '+s.year;$('#pam').href=appleUrl(s);$('#pam').title=tr('apple');
+ if(!fr){au.pause();$('#pp').textContent='▶';$('#pa').textContent+=' · '+tr('nofrag');return}
+ au.src=fr;au.play().catch(()=>{});markPlaying()}
+function markPlaying(){document.querySelectorAll('.song').forEach(e=>e.classList.toggle('now',cur&&+e.dataset.r===cur.rank))}
+au.onplay=()=>{$('#pp').textContent='❚❚'};au.onpause=()=>{$('#pp').textContent='▶'};
+au.ontimeupdate=()=>{if(au.duration)$('#pbar').value=au.currentTime/au.duration*1000};
+au.onended=()=>{$('#pp').textContent='▶';$('#pbar').value=0};
+$('#pp').onclick=()=>{if(!cur)return;au.paused?au.play():au.pause()};
+$('#pbar').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
 function showTip(e,h){tip.style('display','block').html(h).style('left',Math.min(innerWidth-270,e.clientX+14)+'px').style('top',(e.clientY+14)+'px')}
 function hideTip(){tip.style('display','none')}
 
@@ -303,18 +368,18 @@ function hideTip(){tip.style('display','none')}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const qi=$('#qi'),res=$('#res');
 qi.oninput=()=>{const q=norm(qi.value.trim());if(q.length<2){res.style.display='none';state.matches=null;applyState();return}
- const gm=D.genres.filter(g=>norm(g.nl).includes(q)).slice(0,4);
+ const gm=D.genres.filter(g=>(norm(g.nl).includes(q)||norm(g.en.n).includes(q))).slice(0,4);
  const sm=S.filter(s=>norm(s.title).includes(q)||norm(s.artist).includes(q));
  state.matches={genres:new Set(sm.map(s=>s.g)),ranks:new Set(sm.map(s=>s.rank))};
- res.innerHTML=gm.map(g=>`<div data-g="${g.id}"><i style="width:10px;height:10px;border-radius:50%;background:${FAM[g.f].color}"></i><span><b>${g.nl}</b><br><small>genre · ${g.y}</small></span></div>`).join('')
+ res.innerHTML=gm.map(g=>`<div data-g="${g.id}"><i style="width:10px;height:10px;border-radius:50%;background:${FAM[g.f].color}"></i><span><b>${gN(g)}</b><br><small>${tr('genre')} · ${g.y}</small></span></div>`).join('')
   +sm.slice(0,8).map(s=>`<div data-r="${s.rank}"><i style="width:10px;height:10px;border-radius:50%;background:${col(s.g)}"></i><span><b>${esc(s.title)}</b><br><small>${s.rank} · ${esc(s.artist)} · ${s.year}</small></span></div>`).join('')
-  +(sm.length>8?`<div style="color:var(--dim);cursor:default">+ ${sm.length-8} meer, gemarkeerd op de kaart</div>`:'')||'<div style="cursor:default;color:var(--dim)">Niets gevonden</div>';
+  +(sm.length>8?`<div style="color:var(--dim);cursor:default">+ ${sm.length-8} ${tr('more')}</div>`:'')||`<div style="cursor:default;color:var(--dim)">${tr('nothing')}</div>`;
  res.style.display='block';applyState()};
-res.onclick=e=>{const d=e.target.closest('div');if(!d)return;if(d.dataset.g)select(d.dataset.g);else if(d.dataset.r)pickSong(S.find(s=>s.rank==d.dataset.r));res.style.display='none'};
+res.onclick=e=>{const d=e.target.closest('div');if(!d)return;if(d.dataset.g)select(d.dataset.g);else if(d.dataset.r){const so=S.find(s=>s.rank==d.dataset.r);pickSong(so);playSong(so.rank)}res.style.display='none'};
 document.addEventListener('click',e=>{if(!e.target.closest('#q'))res.style.display='none'});
 addEventListener('resize',()=>build());
 addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();res.style.display='none'}});
-setView('tree');
+applyLang();
 </script>
 </body>
 </html>

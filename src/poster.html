@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1200px;height:627px;overflow:hidden;background:#121110;color:#EDE9E1;font-family:Inter,sans-serif}
+.bar{position:absolute;left:0;top:0;right:0;height:10px;background:#F2D500}
+.t{position:absolute;left:56px;top:40px;width:520px}
+.k{font:700 14px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#F2D500}
+h1{font:700 66px/.98 Oswald,sans-serif;text-transform:uppercase;margin:14px 0 14px;letter-spacing:.005em}
+h1 em{font-style:normal;color:#F2D500}
+p{font:400 18px/1.4 Inter;color:#cfcac0;margin:0 0 18px;max-width:470px}
+.leg{display:flex;flex-wrap:wrap;gap:7px 8px;width:500px}
+.leg span{display:inline-flex;align-items:center;gap:6px;font:500 12.5px Inter;background:#1c1b19;border:1px solid #2E2C29;border-radius:99px;padding:5px 10px 5px 8px}
+.leg i{width:10px;height:10px;border-radius:50%}
+.stats{position:absolute;left:56px;bottom:30px;display:flex;gap:34px}
+.stats div{font:700 44px/1 Oswald}.stats small{display:block;font:400 11px 'Space Mono';letter-spacing:.07em;text-transform:uppercase;color:#9C978D;margin-top:6px}
+svg{position:absolute;right:30px;top:22px}
+</style></head><body><div class="bar"></div>
+<div class="t"><div class="k">NPO Radio 2 · Top 2000 · 2026</div><h1>Bekijk de <em>Top 2000</em> als genrekaart</h1><p>Elke stip is een nummer, elke kleur een genrefamilie. Van blues tot Boef, in één blik.</p><div class="leg" id="leg"></div></div>
+<div class="stats"><div>2000<small>nummers</small></div><div>65<small>genres</small></div><div>13<small>families</small></div></div>
+<svg id="s" width="560" height="583"></svg>
+<script>
+const D=/*DATA*/null;const F=Object.fromEntries(D.families.map(f=>[f.id,f]));const G=Object.fromEntries(D.genres.map(g=>[g.id,g]));
+document.getElementById('leg').innerHTML=D.families.map(f=>`<span><i style="background:${f.color}"></i>${f.nl}</span>`).join('');
+const cols=40,rows=50,c=11.6;const s=document.getElementById('s');let h='';
+const fi=Object.fromEntries(D.families.map((f,i)=>[f.id,i])),gi=Object.fromEntries(D.genres.map((g,i)=>[g.id,i]));
+[...D.songs].sort((a,b)=>fi[G[a[3]].f]-fi[G[b[3]].f]||gi[a[3]]-gi[b[3]]||a[0]-b[0]).forEach((x,i)=>{const cx=(i%cols)*c+c/2+40,cy=Math.floor(i/cols)*c+c/2+8;h+=`<circle cx="${cx}" cy="${cy}" r="4.3" fill="${F[G[x[3]].f].color}"/>`});
+s.innerHTML=h;
+</script></body></html>
