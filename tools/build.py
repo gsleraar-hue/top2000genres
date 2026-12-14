@@ -25,7 +25,7 @@ for r in range(1,2001):
     a=apple.get(str(r)) or 0
     bt=t_=None
     iso=chart_full[r]['broadcastTime'];tm=(int(iso[8:10])-25)*1440+int(iso[11:13])*60+int(iso[14:16])
-    songs.append([r,title,t['artist'],c[0],y,c[2],cover,pv,a,tm])
+    songs.append([r,title,t['artist'],c[0],y,c[2],cover,pv,a,tm,chart_full[r]['position'].get('previous') or 0])
 print('songs',len(songs),'missing',len(miss),'years corrected',yfix,'previews',sum(1 for s in songs if s[7]),'apple',sum(1 for s in songs if s[8]))
 for x in g['genres']:
     x['d']=desc[x['id']];e=en['g'][x['id']];x['en']={'n':e[0],'p':e[1],'d':e[2]}

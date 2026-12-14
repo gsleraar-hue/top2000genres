@@ -130,6 +130,10 @@ a.am.big svg{width:15px;height:15px}
 #bmode{position:absolute;left:18px;top:10px;z-index:6;display:none;background:#232120;border-radius:4px;padding:3px;gap:2px}
 #bmode button{font:11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:0;background:none;color:#CFCAC0;padding:8px 11px;border-radius:3px}
 #bmode button.on{background:var(--yellow);color:var(--ink)}
+.rec{position:absolute;inset:0;overflow:auto;padding:18px 18px 40px}.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;max-width:1500px;margin:0 auto}
+.rc{background:#1C1B19;border:1px solid #2E2C28;border-top:3px solid var(--yellow);border-radius:4px;padding:12px 14px}.rc h3{font:600 17px/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0 0 2px}.rc p{margin:0 0 8px;font-size:12px;color:#9a968c}
+.rr{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:6px 4px;border-top:1px solid #2A2825;cursor:pointer;color:#ece8dc;font-size:13px}.rr:hover{background:#26231f}.rr b{font:700 12px var(--mono);color:#F2D500}.rr span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.rr em{font-style:normal;color:#9a968c;margin-left:6px}.rr i{font:700 12px var(--mono);font-style:normal}.up{color:#6fd16f}.dn{color:#ff7b6e}.nw{color:#F2D500}
+.rar{display:grid;grid-template-columns:1fr 34px;gap:8px;align-items:center;padding:4px 4px;cursor:pointer;color:#ece8dc;font-size:13px}.rar:hover{background:#26231f}.rar div{position:relative;height:20px;background:#26231f;border-radius:2px;overflow:hidden}.rar div u{position:absolute;inset:0 auto 0 0;background:#D63A31;opacity:.85}.rar div span{position:relative;padding:0 6px;line-height:20px;white-space:nowrap}.rar b{font:700 12px var(--mono);text-align:right;color:#F2D500}
 .bt{position:absolute;inset:0;overflow:auto;padding:0 14px 30px}
 .bg{display:grid;grid-template-columns:50px repeat(7,minmax(196px,1fr));min-width:1450px}
 .bg .dh{position:sticky;top:0;z-index:3;background:#121110;font:11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:52px 8px 8px;border-bottom:1px solid #2A2825}
@@ -164,6 +168,7 @@ a.am.big svg{width:15px;height:15px}
     <button data-v="mosaic">Hitlijst</button>
     <button data-v="years">Jaren</button>
     <button data-v="blocks">Blokschema</button>
+    <button data-v="records">Records</button>
   </nav>
   <button id="lang" title="Language / Taal">EN</button>
   <div id="q"><input id="qi" placeholder="Zoek nummer, artiest of genre" autocomplete="off"><div id="res"></div></div>
@@ -201,7 +206,7 @@ const D=/*DATA*/null;
 const FAM=Object.fromEntries(D.families.map((f,i)=>[f.id,{...f,i}]));
 const G=Object.fromEntries(D.genres.map(g=>[g.id,g]));
 const HIST=D.hist||{},H0=1999;
-const S=D.songs.map(s=>({rank:s[0],title:s[1],artist:s[2],g:s[3],year:s[4],cc:s[5],cover:s[6],pv:s[7],apple:s[8]||null,t:s[9]}));
+const S=D.songs.map(s=>({rank:s[0],title:s[1],artist:s[2],g:s[3],year:s[4],cc:s[5],cover:s[6],pv:s[7],apple:s[8]||null,t:s[9],prev:s[10]||0}));
 const RANKS=[10,50,100,250,500,1000,1500,2000];
 D.genres.forEach(g=>{g.kids=[];});
 D.genres.forEach(g=>g.from.forEach(p=>G[p].kids.push(g.id)));
@@ -211,12 +216,12 @@ const stage=d3.select('#stage'),tip=d3.select('#tip');
 const $=s=>document.querySelector(s);
 let lang=localStorage.getItem('t2k-lang')||((navigator.language||'nl').startsWith('nl')?'nl':'en');
 const T={
- views:{nl:['Stamboom','Wereld','Hitlijst','Jaren','Blokschema'],en:['Family tree','World','The list','Years','Schedule']},
+ views:{nl:['Stamboom','Wereld','Hitlijst','Jaren','Blokschema','Records'],en:['Family tree','World','The list','Years','Schedule','Records']},
  ph:{nl:'Zoek nummer, artiest of genre',en:'Search song, artist or genre'},
  sub:{nl:'Klik een genre · volg de lijnen · luister door de tijd',en:'Click a genre · follow the lines · listen through time'},
  h1:{nl:'Genrekaart',en:'Genre map'},show:{nl:'Toon',en:'Show'},all:{nl:'alle 2000',en:'all 2000'},top:{nl:'top ',en:'top '},
  play:{nl:'▶ Luister door de tijd',en:'▶ Listen through time'},pause:{nl:'❚❚ Pauze',en:'❚❚ Pause'},
- hint:{tree:{nl:'Klik een genre, of druk op ▶ Luister door de tijd: van het oudste naar het nieuwste nummer van de lijst',en:'Click a genre, or press ▶ Listen through time: from the oldest to the newest song in the list'},world:{nl:'Waar elk genre ontstond · druk op ▶ Luister door de tijd voor een reis van oud naar nieuw',en:'Where each genre emerged · press ▶ Listen through time for a journey from old to new'},mosaic:{nl:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',en:'Every dot is a song: 1 top left, 2000 bottom right'},years:{nl:'Elk nummer in het jaar dat het uitkwam',en:'Every song in the year it was released'},blocks:{nl:'Het uitzendschema: elk blokje is een uur, elke stip een nummer in volgorde van uitzending',en:'The broadcast schedule: every block is an hour, every dot a song in order of airing'}},
+ hint:{tree:{nl:'Klik een genre, of druk op ▶ Luister door de tijd: van het oudste naar het nieuwste nummer van de lijst',en:'Click a genre, or press ▶ Listen through time: from the oldest to the newest song in the list'},world:{nl:'Waar elk genre ontstond · druk op ▶ Luister door de tijd voor een reis van oud naar nieuw',en:'Where each genre emerged · press ▶ Listen through time for a journey from old to new'},mosaic:{nl:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',en:'Every dot is a song: 1 top left, 2000 bottom right'},years:{nl:'Elk nummer in het jaar dat het uitkwam',en:'Every song in the year it was released'},blocks:{nl:'Het uitzendschema: elk blokje is een uur, elke stip een nummer in volgorde van uitzending',en:'The broadcast schedule: every block is an hour, every dot a song in order of airing'},records:{nl:'',en:''}},
  songs:{nl:'nummers',en:'songs'},genres:{nl:'genres',en:'genres'},emerged:{nl:'ontstaan',en:'emerged'},best:{nl:'hoogste plek',en:'highest rank'},avg:{nl:'gem. jaar',en:'avg. year'},most:{nl:'Meest',en:'Most'},
  from:{nl:'Komt voort uit',en:'Grew out of'},to:{nl:'Leidde tot',en:'Led to'},dec:{nl:'Per decennium',en:'Per decade'},inlist:{nl:'Nummers in de lijst',en:'Songs in the list'},none:{nl:'Geen nummers in deze selectie.',en:'No songs in this selection.'},
  genre:{nl:'genre',en:'genre'},nothing:{nl:'Niets gevonden',en:'Nothing found'},more:{nl:'meer, gemarkeerd op de kaart',en:'more, highlighted on the map'},
@@ -294,6 +299,31 @@ function refresh(){plist=[];C=counts();build(true)}
 /* ---------- build ---------- */
 let W,H,nodes,edges,dots,zoomB,zk=null;
 function size(){const r=$('#stage').getBoundingClientRect();W=r.width;H=r.height}
+
+function renderRecords(){const nl=lang==='nl',tt=(a,b)=>nl?a:b;
+ const row=(x,badge)=>`<div class="rr" onclick="openSong(${x.rank})"><b>${x.rank}</b><span>${esc(x.title)}<em>${esc(x.artist)}</em></span><i class="${badge[0]}">${badge[1]}</i></div>`;
+ const withPrev=S.filter(x=>x.prev>0),dl=x=>x.prev-x.rank;
+ const risers=[...withPrev].sort((a,b)=>dl(b)-dl(a)).slice(0,10),fallers=[...withPrev].sort((a,b)=>dl(a)-dl(b)).slice(0,10);
+ const news=S.filter(x=>!x.prev).sort((a,b)=>a.rank-b.rank).slice(0,10);
+ const oldest=[...S].sort((a,b)=>a.year-b.year||a.rank-b.rank).slice(0,8),newest=[...S].sort((a,b)=>b.year-a.year||a.rank-b.rank).slice(0,8);
+ const full=S.filter(x=>HIST[x.rank]&&HIST[x.rank].every(p=>p>0)).map(x=>({...x,avg:d3.mean(HIST[x.rank])})).sort((a,b)=>a.avg-b.avg).slice(0,10);
+ const by=d3.rollups(S,v=>v.length,x=>x.artist).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)),mxa=by[0][1];
+ const top100=d3.rollups(S.filter(x=>x.rank<=100),v=>v.length,x=>x.artist).sort((a,b)=>b[1]-a[1]).slice(0,10),mx1=top100[0][1];
+ const best=d3.rollups(S,v=>d3.min(v,x=>x.rank),x=>x.artist).filter(a=>by.find(b=>b[0]===a[0])[1]>=5).map(a=>({a:a[0],n:by.find(b=>b[0]===a[0])[1],avg:d3.mean(S.filter(x=>x.artist===a[0]),x=>x.rank)})).sort((a,b)=>a.avg-b.avg).slice(0,10);
+ const ar=(rows,mx)=>rows.map(a=>`<div class="rar" onclick="artistSearch(this.dataset.a)" data-a="${esc(a[0])}"><div><u style="width:${a[1]/mx*100}%"></u><span>${esc(a[0])}</span></div><b>${a[1]}</b></div>`).join('');
+ const card=(h,p,b)=>`<div class="rc"><h3>${h}</h3><p>${p}</p>${b}</div>`;
+ stage.html('<div class="rec"><div class="rg">'+
+ card(tt('Grootste stijgers','Biggest climbers'),tt('Meeste plaatsen omhoog t.o.v. 2025','Most places up from 2025'),risers.map(x=>row(x,['up','▲ '+dl(x)])).join(''))+
+ card(tt('Grootste dalers','Biggest fallers'),tt('Meeste plaatsen omlaag t.o.v. 2025','Most places down from 2025'),fallers.map(x=>row(x,['dn','▼ '+(-dl(x))])).join(''))+
+ card(tt('Hoogste nieuwkomers','Highest new entries'),tt('Niet in de lijst van 2025','Not in the 2025 list'),news.map(x=>row(x,['nw',tt('NIEUW','NEW')])).join(''))+
+ card(tt('Meeste nummers per artiest','Most songs per artist'),tt('Klik een artiest om zijn nummers op de kaart te zien','Click an artist to see their songs on the map'),ar(by.slice(0,15),mxa))+
+ card(tt('Meeste nummers in de top 100','Most songs in the top 100'),tt('Wie domineert de bovenkant?','Who rules the top?'),ar(top100,mx1))+
+ card(tt('Hoogste gemiddelde plek','Highest average position'),tt('Artiesten met minstens 5 nummers, gemiddelde plek van al hun nummers','Artists with at least 5 songs, average rank of all their songs'),best.map(b=>`<div class="rar" onclick="artistSearch(this.dataset.a)" data-a="${esc(b.a)}"><div><span>${esc(b.a)}</span></div><b>${Math.round(b.avg)}</b></div>`).join(''))+
+ (full.length?card(tt('Trouwste nummers','Most loyal songs'),tt('In alle edities sinds 1999 aanwezig, beste gemiddelde plek','In every edition since 1999, best average position'),full.map(x=>row(x,['nw','Ø '+Math.round(x.avg)])).join('')):'')+
+ card(tt('Oudste nummers','Oldest songs'),tt('Op jaar van uitgave','By release year'),oldest.map(x=>row(x,['nw',x.year])).join(''))+
+ card(tt('Nieuwste nummers','Newest songs'),tt('Op jaar van uitgave','By release year'),newest.map(x=>row(x,['nw',x.year])).join(''))+
+ '</div></div>')}
+function artistSearch(a){setView('tree');qi.value=a;qi.oninput()}
 function blocksText(){const vs=visSongs(),hrs={};vs.forEach(x=>{(hrs[Math.floor(x.t/60)]=hrs[Math.floor(x.t/60)]||[]).push(x)});
  let h='<div class="bt"><div class="bg"><div class="dh"></div>';
  for(let d=0;d<7;d++)h+=`<div class="dh">${DAYS[lang][dayOf(d)]} ${25+d} dec</div>`;
@@ -303,6 +333,7 @@ function blocksText(){const vs=visSongs(),hrs={};vs.forEach(x=>{(hrs[Math.floor(
  stage.html(h+'</div></div>');
  stage.selectAll('.bl').on('click',function(e){const so=S.find(x=>x.rank==this.dataset.r);pickSong(so);playSong(so.rank)});}
 function build(keep){size();stage.selectAll('*').remove();
+ if(state.view==='records'){$('#bmode').style.display='none';$('#zoom').style.display='none';$('#yearbig').style.display='none';renderRecords();applyState();$('#cnt').textContent=S.length+' '+tr('songs');return}
  $('#bmode').style.display=state.view==='blocks'?'flex':'none';
  if(state.view==='blocks'&&state.bmode==='text'){$('#zoom').style.display='none';$('#yearbig').style.display='none';blocksText();applyState();$('#cnt').textContent=visSongs().length+' '+tr('songs')+' · '+D.genres.filter(g=>C[g.id]).length+' '+tr('genres');return}
  const svg=stage.append('svg').attr('width',W).attr('height',H);
