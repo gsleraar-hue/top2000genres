@@ -178,7 +178,7 @@ a.am.big svg{width:15px;height:15px}
 </main>
 <div id="player"><div id="pc"></div><button id="pp">▶</button><div class="pi"><b id="pt"></b><span id="pa"></span></div><input id="pbar" type="range" min="0" max="1000" value="0"><a id="pam" class="am big" target="_blank" rel="noopener"></a></div>
 <footer>
-  <button id="play" title="Hoor elk genre op het moment dat het ontstond / Hear each genre as it emerged">▶ Luister door de tijd</button>
+  <button id="play" title="Hoor de Top 2000 van het oudste naar het nieuwste nummer / Hear the Top 2000 from the oldest to the newest song">▶ Luister door de tijd</button>
   <label class="snd"><input type="checkbox" id="snd"><span id="sndl">Met geluid</span></label>
   <div class="tempo"><span id="tl">Tempo</span><button data-t="0.5">½×</button><button data-t="1">1×</button><button data-t="2">2×</button><button data-t="4">4×</button></div>
   <label class="vol"><span id="vl">Volume</span><input type="range" id="vol" min="0" max="1" step="0.05"></label>
@@ -207,12 +207,12 @@ const T={
  sub:{nl:'Klik een genre · volg de lijnen · luister door de tijd',en:'Click a genre · follow the lines · listen through time'},
  h1:{nl:'Genrekaart',en:'Genre map'},show:{nl:'Toon',en:'Show'},all:{nl:'alle 2000',en:'all 2000'},top:{nl:'top ',en:'top '},
  play:{nl:'▶ Luister door de tijd',en:'▶ Listen through time'},pause:{nl:'❚❚ Pauze',en:'❚❚ Pause'},
- hint:{tree:{nl:'Klik een genre, of druk op ▶ Luister door de tijd: je hoort elk genre op het moment dat het ontstond',en:'Click a genre, or press ▶ Listen through time: you hear each genre as it emerged'},world:{nl:'Waar elk genre ontstond · druk op ▶ Luister door de tijd om ze na elkaar te horen',en:'Where each genre emerged · press ▶ Listen through time to hear them in turn'},mosaic:{nl:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',en:'Every dot is a song: 1 top left, 2000 bottom right'},years:{nl:'Elk nummer in het jaar dat het uitkwam',en:'Every song in the year it was released'},blocks:{nl:'Het uitzendschema: elk blokje is een uur, elke stip een nummer in volgorde van uitzending',en:'The broadcast schedule: every block is an hour, every dot a song in order of airing'}},
+ hint:{tree:{nl:'Klik een genre, of druk op ▶ Luister door de tijd: van het oudste naar het nieuwste nummer van de lijst',en:'Click a genre, or press ▶ Listen through time: from the oldest to the newest song in the list'},world:{nl:'Waar elk genre ontstond · druk op ▶ Luister door de tijd voor een reis van oud naar nieuw',en:'Where each genre emerged · press ▶ Listen through time for a journey from old to new'},mosaic:{nl:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',en:'Every dot is a song: 1 top left, 2000 bottom right'},years:{nl:'Elk nummer in het jaar dat het uitkwam',en:'Every song in the year it was released'},blocks:{nl:'Het uitzendschema: elk blokje is een uur, elke stip een nummer in volgorde van uitzending',en:'The broadcast schedule: every block is an hour, every dot a song in order of airing'}},
  songs:{nl:'nummers',en:'songs'},genres:{nl:'genres',en:'genres'},emerged:{nl:'ontstaan',en:'emerged'},best:{nl:'hoogste plek',en:'highest rank'},avg:{nl:'gem. jaar',en:'avg. year'},most:{nl:'Meest',en:'Most'},
  from:{nl:'Komt voort uit',en:'Grew out of'},to:{nl:'Leidde tot',en:'Led to'},dec:{nl:'Per decennium',en:'Per decade'},inlist:{nl:'Nummers in de lijst',en:'Songs in the list'},none:{nl:'Geen nummers in deze selectie.',en:'No songs in this selection.'},
  genre:{nl:'genre',en:'genre'},nothing:{nl:'Niets gevonden',en:'Nothing found'},more:{nl:'meer, gemarkeerd op de kaart',en:'more, highlighted on the map'},
  apple:{nl:'Luister op Apple Music',en:'Listen on Apple Music'},nofrag:{nl:'Geen fragment beschikbaar',en:'No preview available'},zin:{nl:'Inzoomen',en:'Zoom in'},zout:{nl:'Uitzoomen',en:'Zoom out'},zfit:{nl:'Passend maken',en:'Fit'},
- snd:{nl:'Met geluid',en:'With sound'},capnew:{nl:'Ontstaan in',en:'Emerged in'},capold:{nl:'Zo klinkt het: oudste nummer van dit genre in de Top 2000',en:'This is how it sounds: oldest song of this genre in the Top 2000'},capnone:{nl:'Geen nummer van dit genre in de Top 2000 (toch een eigen plek in de stamboom)',en:'No song of this genre in the Top 2000 (but it has its place in the family tree)'},plek:{nl:'plek',en:'rank'},tempo:{nl:'Tempo',en:'Speed'},volume:{nl:'Volume',en:'Volume'},mdots:{nl:'Stippen',en:'Dots'},mtext:{nl:'Titels',en:'Titles'},sub2:{nl:'Radio 2 · editie 2026',en:'Radio 2 · 2026 edition'},pickp:{nl:'Kies een nummer om te beluisteren',en:'Pick a song to listen'}};
+ snd:{nl:'Met geluid',en:'With sound'},capgenre:{nl:'Genre',en:'Genre'},capnew:{nl:'Ontstaan in',en:'Emerged in'},capold:{nl:'Zo klinkt het: oudste nummer van dit genre in de Top 2000',en:'This is how it sounds: oldest song of this genre in the Top 2000'},capnone:{nl:'Geen nummer van dit genre in de Top 2000 (toch een eigen plek in de stamboom)',en:'No song of this genre in the Top 2000 (but it has its place in the family tree)'},plek:{nl:'plek',en:'rank'},tempo:{nl:'Tempo',en:'Speed'},volume:{nl:'Volume',en:'Volume'},mdots:{nl:'Stippen',en:'Dots'},mtext:{nl:'Titels',en:'Titles'},sub2:{nl:'Radio 2 · editie 2026',en:'Radio 2 · 2026 edition'},pickp:{nl:'Kies een nummer om te beluisteren',en:'Pick a song to listen'}};
 const tr=k=>T[k][lang];
 const DAYS={nl:['zo','ma','di','wo','do','vr','za'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const dayOf=d=>new Date(Date.UTC(2026,11,25+d)).getUTCDay();
@@ -242,18 +242,23 @@ $('#zin').onclick=zs(1.5);$('#zout').onclick=zs(1/1.5);$('#zfit').onclick=()=>{z
 $('#year').oninput=e=>{stopPlay();state.cursor=+e.target.value;paintYear()};
 $('#play').onclick=()=>state.playing?stopPlay():startPlay();
 let timer;
-let stepTimer;
-function startPlay(){if(state.view!=='tree'&&state.view!=='world')setView('tree');state.playing=true;$('#play').textContent=tr('pause');
- if($('#snd').checked){const list=D.genres.filter(g=>!state.off.has(g.f)).sort((a,b)=>a.y-b.y);let i=0;
-  if(state.cursor<2026)i=Math.max(0,list.findIndex(g=>g.y>state.cursor));else state.cursor=list[0].y-1;
-  const step=()=>{if(!state.playing)return;if(i>=list.length){state.cursor=2026;state.now=null;paintYear();stopPlay();fade(au,0,1500,()=>au.pause());return}
-   const g=list[i++];state.cursor=g.y;state.now=g.id;paintYear();pulse(g.id);
-   const cand=S.filter(x=>x.g===g.id&&fragUrl(x)).sort((a,b)=>a.year-b.year||a.rank-b.rank).slice(0,4),so=cand[0];cur=null;if(so)playSong(so.rank,{fade:true,ms:Math.min(900,4300/tempo*.3),alts:cand.slice(1).map(x=>x.rank)});
-   capUpdate();stepTimer=setTimeout(step,(so?4300:1100)/tempo)};step();return}
- if(state.cursor>=2026)state.cursor=1900;let pp=yy(state.cursor),last=0;
- timer=d3.timer(t=>{const dt=Math.min(100,Math.max(0,t-last));last=t;pp+=dt/24000*tempo;
-  if(pp>=1){state.cursor=2026;stopPlay()}else state.cursor=Math.round(yy.invert(pp));paintYear()})}
-function stopPlay(){const was=state.now;document.querySelector('#cap').classList.remove('on');state.playing=false;clearTimeout(stepTimer);if(was){fade(au,0,500,()=>{au.pause();au.volume=vol});state.now=null;applyState()}$('#play').textContent=tr('play');timer&&timer.stop()}
+let stepTimer,plist=[],pidx=0;
+/* Afspeellijst: van het oudste naar het nieuwste nummer, per jaar 1-2 wisselende nummers (andere genres/artiesten) */
+function buildPlaylist(){const by=d3.group(visSongs().filter(x=>fragUrl(x)),x=>x.year);const out=[];
+ [...by.keys()].sort((a,b)=>a-b).forEach(y=>{const c=by.get(y).sort((a,b)=>a.rank-b.rank);const a=c[0];if(!a)return;out.push({s:a,alts:c.slice(1,3).map(x=>x.rank)});
+  const b=c.find(x=>x.g!==a.g&&x.artist!==a.artist);if(b)out.push({s:b,alts:c.filter(x=>x!==a&&x!==b).slice(0,2).map(x=>x.rank)})});return out}
+function startPlay(){if(state.view!=='tree'&&state.view!=='world')setView('tree');
+ closePanel();state.playing=true;$('#play').textContent=tr('pause');
+ if(!plist.length||pidx>=plist.length||state.cursor>=2026){plist=buildPlaylist();pidx=0}
+ else if(state.cursor<plist[pidx].s.year-1||state.cursor>plist[pidx].s.year+1){const k=plist.findIndex(e=>e.s.year>=state.cursor);pidx=k<0?0:k}
+ const snd=$('#snd').checked;
+ const step=()=>{if(!state.playing)return;
+  if(pidx>=plist.length){state.cursor=2026;paintYear();state.now=null;stopPlay();fade(au,0,1500,()=>au.pause());return}
+  const e=plist[pidx++],so=e.s;state.cursor=so.year;state.now=so.g;paintYear();pulse(so.g);
+  if(snd)playSong(so.rank,{fade:true,ms:Math.min(900,4300/tempo*.3),alts:e.alts});else cur=so;
+  capUpdate();stepTimer=setTimeout(step,(snd?4300:1300)/tempo)};
+ step()}
+function stopPlay(){const was=state.now;document.querySelector('#cap').classList.remove('on');state.playing=false;clearTimeout(stepTimer);if(was){fade(au,0,500,()=>{au.pause();au.volume=vol});state.now=null;applyState()}$('#play').textContent=tr('play')}
 function paintYear(){$('#year').value=state.cursor;$('#yv').textContent=state.cursor;$('#yearbig').textContent=state.cursor;applyState()}
 function rankLabel(){$('#rankv').textContent=state.rankMax==2000?tr('all'):tr('top')+state.rankMax}
 function setView(v){state.view=v;zk=null;document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
@@ -268,7 +273,7 @@ function applyLang(){document.documentElement.lang=lang;$('#lang').textContent=l
  if(state.sel)openGenre(state.sel);else if(state.song)openGenre(state.song.g,state.song);
  setView(state.view)}
 $('#lang').onclick=()=>{lang=lang==='nl'?'en':'nl';localStorage.setItem('t2k-lang',lang);applyLang();qi.oninput()};
-function refresh(){C=counts();build(true)}
+function refresh(){plist=[];C=counts();build(true)}
 
 /* ---------- build ---------- */
 let W,H,nodes,edges,dots,zoomB,zk=null;
@@ -434,9 +439,9 @@ function playSong(r,opt){const s=S.find(x=>x.rank===r);if(!s)return;cur=s;const 
  {const me=au;me.onerror=()=>{if(me===au&&opt&&opt.alts&&opt.alts.length){playSong(opt.alts[0],{...opt,alts:opt.alts.slice(1)});capUpdate()}}}
  au.src=fr;au.play().catch(()=>{});if(opt&&opt.fade)fade(au,1,opt.ms||900);markPlaying()}
 function markPlaying(){document.querySelectorAll('.song').forEach(e=>e.classList.toggle('now',cur&&+e.dataset.r===cur.rank))}
-function capUpdate(){const c=$('#cap');if(!state.now||!state.playing){c.classList.remove('on');return}
- const g=G[state.now],so=cur&&cur.g===g.id?cur:null;c.style.borderLeftColor=col(g.id);
- c.innerHTML=`<div class="k">${tr('capnew')} · ${g.y}</div><h3>${gN(g)}</h3><div class="m">${gP(g)}</div><div class="sg"><small>${so?tr('capold'):tr('capnone')}</small>${so?`<b>${esc(so.title)}</b> · ${esc(so.artist)}<br><span style="color:var(--soft)">${so.year} · ${tr('plek')} ${so.rank}</span>`:''}</div>`;
+function capUpdate(){const c=$('#cap');if(!state.now||!state.playing||!cur){c.classList.remove('on');return}
+ const g=G[cur.g];c.style.borderLeftColor=col(g.id);
+ c.innerHTML=`<div class="k">${cur.year} · ${tr('plek')} ${cur.rank}</div><h3>${esc(cur.title)}</h3><div class="m">${esc(cur.artist)}</div><div class="sg"><small>${tr('capgenre')}</small><b>${gN(g)}</b> <span style="color:var(--soft)">· ${tr('emerged')} ${g.y}, ${gP(g)}</span></div>`;
  c.classList.remove('on');void c.offsetWidth;c.classList.add('on')}
 function pulse(id){const n=stage.select(`.node[data-id="${id}"]`);if(n.empty())return;const d=n.datum();
  [0,220].forEach(dl=>n.append('circle').attr('r',d.r).attr('fill','none').attr('stroke','#F2D500').attr('stroke-width',3).attr('pointer-events','none').attr('opacity',.9)
