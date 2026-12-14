@@ -54,7 +54,7 @@ svg{display:block}
 #zoom{position:absolute;right:14px;bottom:14px;display:grid;gap:6px;z-index:4}
 #zoom button{width:36px;height:36px;border-radius:4px;border:1px solid #3A3833;background:#1C1B19;color:#fff;font:600 18px/1 var(--body)}
 #zoom button:hover{border-color:var(--yellow)}
-.hint{position:absolute;left:18px;bottom:12px;font:11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#6F6A62;z-index:5;pointer-events:none}
+.hint{position:absolute;left:18px;bottom:12px;max-width:46%;font:11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#6F6A62;z-index:5;pointer-events:none}
 #panel{position:absolute;top:0;right:0;bottom:0;width:400px;max-width:100%;background:var(--paper);color:var(--ink);border-left:4px solid var(--yellow);transform:translateX(100%);transition:transform .3s;overflow:auto;z-index:20}
 #panel.open{transform:none}
 .ph{position:relative;padding:20px 58px 16px 22px;color:#fff}
@@ -178,7 +178,7 @@ a.am.big svg{width:15px;height:15px}
 </main>
 <div id="player"><div id="pc"></div><button id="pp">▶</button><div class="pi"><b id="pt"></b><span id="pa"></span></div><input id="pbar" type="range" min="0" max="1000" value="0"><a id="pam" class="am big" target="_blank" rel="noopener"></a></div>
 <footer>
-  <button id="play">▶ Speel de geschiedenis af</button>
+  <button id="play" title="Hoor elk genre op het moment dat het ontstond / Hear each genre as it emerged">▶ Luister door de tijd</button>
   <label class="snd"><input type="checkbox" id="snd"><span id="sndl">Met geluid</span></label>
   <div class="tempo"><span id="tl">Tempo</span><button data-t="0.5">½×</button><button data-t="1">1×</button><button data-t="2">2×</button><button data-t="4">4×</button></div>
   <label class="vol"><span id="vl">Volume</span><input type="range" id="vol" min="0" max="1" step="0.05"></label>
@@ -204,15 +204,15 @@ let lang=localStorage.getItem('t2k-lang')||((navigator.language||'nl').startsWit
 const T={
  views:{nl:['Stamboom','Wereld','Hitlijst','Jaren','Blokschema'],en:['Family tree','World','The list','Years','Schedule']},
  ph:{nl:'Zoek nummer, artiest of genre',en:'Search song, artist or genre'},
- sub:{nl:'Klik een genre · volg de lijnen · speel af',en:'Click a genre · follow the lines · play it back'},
+ sub:{nl:'Klik een genre · volg de lijnen · luister door de tijd',en:'Click a genre · follow the lines · listen through time'},
  h1:{nl:'Genrekaart',en:'Genre map'},show:{nl:'Toon',en:'Show'},all:{nl:'alle 2000',en:'all 2000'},top:{nl:'top ',en:'top '},
- play:{nl:'▶ Speel de geschiedenis af',en:'▶ Play back the history'},pause:{nl:'❚❚ Pauze',en:'❚❚ Pause'},
- hint:{tree:{nl:'Klik een genre · de lijnen laten zien waar het vandaan komt',en:'Click a genre · lines show where it came from'},world:{nl:'Waar elk genre ontstond · klik een genre',en:'Where each genre emerged · click a genre'},mosaic:{nl:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',en:'Every dot is a song: 1 top left, 2000 bottom right'},years:{nl:'Elk nummer in het jaar dat het uitkwam',en:'Every song in the year it was released'},blocks:{nl:'Het uitzendschema: elk blokje is een uur, elke stip een nummer in volgorde van uitzending',en:'The broadcast schedule: every block is an hour, every dot a song in order of airing'}},
+ play:{nl:'▶ Luister door de tijd',en:'▶ Listen through time'},pause:{nl:'❚❚ Pauze',en:'❚❚ Pause'},
+ hint:{tree:{nl:'Klik een genre, of druk op ▶ Luister door de tijd: je hoort elk genre op het moment dat het ontstond',en:'Click a genre, or press ▶ Listen through time: you hear each genre as it emerged'},world:{nl:'Waar elk genre ontstond · druk op ▶ Luister door de tijd om ze na elkaar te horen',en:'Where each genre emerged · press ▶ Listen through time to hear them in turn'},mosaic:{nl:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',en:'Every dot is a song: 1 top left, 2000 bottom right'},years:{nl:'Elk nummer in het jaar dat het uitkwam',en:'Every song in the year it was released'},blocks:{nl:'Het uitzendschema: elk blokje is een uur, elke stip een nummer in volgorde van uitzending',en:'The broadcast schedule: every block is an hour, every dot a song in order of airing'}},
  songs:{nl:'nummers',en:'songs'},genres:{nl:'genres',en:'genres'},emerged:{nl:'ontstaan',en:'emerged'},best:{nl:'hoogste plek',en:'highest rank'},avg:{nl:'gem. jaar',en:'avg. year'},most:{nl:'Meest',en:'Most'},
  from:{nl:'Komt voort uit',en:'Grew out of'},to:{nl:'Leidde tot',en:'Led to'},dec:{nl:'Per decennium',en:'Per decade'},inlist:{nl:'Nummers in de lijst',en:'Songs in the list'},none:{nl:'Geen nummers in deze selectie.',en:'No songs in this selection.'},
  genre:{nl:'genre',en:'genre'},nothing:{nl:'Niets gevonden',en:'Nothing found'},more:{nl:'meer, gemarkeerd op de kaart',en:'more, highlighted on the map'},
  apple:{nl:'Luister op Apple Music',en:'Listen on Apple Music'},nofrag:{nl:'Geen fragment beschikbaar',en:'No preview available'},zin:{nl:'Inzoomen',en:'Zoom in'},zout:{nl:'Uitzoomen',en:'Zoom out'},zfit:{nl:'Passend maken',en:'Fit'},
- snd:{nl:'Met geluid',en:'With sound'},capnew:{nl:'Nieuw genre',en:'New genre'},capold:{nl:'Oudste nummer van dit genre in de Top 2000',en:'Oldest song of this genre in the Top 2000'},capnone:{nl:'Geen nummer van dit genre in de Top 2000',en:'No song of this genre in the Top 2000'},plek:{nl:'plek',en:'rank'},tempo:{nl:'Tempo',en:'Speed'},volume:{nl:'Volume',en:'Volume'},mdots:{nl:'Stippen',en:'Dots'},mtext:{nl:'Titels',en:'Titles'},sub2:{nl:'Radio 2 · editie 2026',en:'Radio 2 · 2026 edition'},pickp:{nl:'Kies een nummer om te beluisteren',en:'Pick a song to listen'}};
+ snd:{nl:'Met geluid',en:'With sound'},capnew:{nl:'Ontstaan in',en:'Emerged in'},capold:{nl:'Zo klinkt het: oudste nummer van dit genre in de Top 2000',en:'This is how it sounds: oldest song of this genre in the Top 2000'},capnone:{nl:'Geen nummer van dit genre in de Top 2000 (toch een eigen plek in de stamboom)',en:'No song of this genre in the Top 2000 (but it has its place in the family tree)'},plek:{nl:'plek',en:'rank'},tempo:{nl:'Tempo',en:'Speed'},volume:{nl:'Volume',en:'Volume'},mdots:{nl:'Stippen',en:'Dots'},mtext:{nl:'Titels',en:'Titles'},sub2:{nl:'Radio 2 · editie 2026',en:'Radio 2 · 2026 edition'},pickp:{nl:'Kies een nummer om te beluisteren',en:'Pick a song to listen'}};
 const tr=k=>T[k][lang];
 const DAYS={nl:['zo','ma','di','wo','do','vr','za'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
 const dayOf=d=>new Date(Date.UTC(2026,11,25+d)).getUTCDay();
