@@ -22,7 +22,7 @@ header{display:flex;align-items:center;gap:24px;padding:0 20px;background:var(--
 .brand span{font:11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9C978D}
 .logo{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:700 11px var(--display);color:#fff;letter-spacing:.02em;border:3px solid var(--yellow)}
 nav{display:flex;gap:4px;margin-left:auto}
-nav button{font:12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:0;background:none;color:#D9D5CC;padding:10px 13px;border-radius:3px}
+nav button{white-space:nowrap;font:12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:0;background:none;color:#D9D5CC;padding:10px 13px;border-radius:3px}
 nav button:hover{background:var(--ink2);color:#fff}
 nav button.on{background:var(--yellow);color:var(--ink)}
 #q{position:relative}
@@ -125,6 +125,7 @@ a.am.big svg{width:15px;height:15px}
     <button data-v="world">Wereld</button>
     <button data-v="mosaic">Hitlijst</button>
     <button data-v="years">Jaren</button>
+    <button data-v="blocks">Blokschema</button>
   </nav>
   <button id="lang" title="Language / Taal">EN</button>
   <div id="q"><input id="qi" placeholder="Zoek nummer, artiest of genre" autocomplete="off"><div id="res"></div></div>
@@ -155,7 +156,7 @@ a.am.big svg{width:15px;height:15px}
 const D=/*DATA*/null;
 const FAM=Object.fromEntries(D.families.map((f,i)=>[f.id,{...f,i}]));
 const G=Object.fromEntries(D.genres.map(g=>[g.id,g]));
-const S=D.songs.map(s=>({rank:s[0],title:s[1],artist:s[2],g:s[3],year:s[4],cc:s[5],cover:s[6],pv:s[7],apple:s[8]||null}));
+const S=D.songs.map(s=>({rank:s[0],title:s[1],artist:s[2],g:s[3],year:s[4],cc:s[5],cover:s[6],pv:s[7],apple:s[8]||null,t:s[9]}));
 const RANKS=[10,50,100,250,500,1000,1500,2000];
 D.genres.forEach(g=>{g.kids=[];});
 D.genres.forEach(g=>g.from.forEach(p=>G[p].kids.push(g.id)));
@@ -164,18 +165,22 @@ const stage=d3.select('#stage'),tip=d3.select('#tip');
 const $=s=>document.querySelector(s);
 let lang=localStorage.getItem('t2k-lang')||((navigator.language||'nl').startsWith('nl')?'nl':'en');
 const T={
- views:{nl:['Stamboom','Wereld','Hitlijst','Jaren'],en:['Family tree','World','The list','Years']},
+ views:{nl:['Stamboom','Wereld','Hitlijst','Jaren','Blokschema'],en:['Family tree','World','The list','Years','Schedule']},
  ph:{nl:'Zoek nummer, artiest of genre',en:'Search song, artist or genre'},
  sub:{nl:'Klik een genre · volg de lijnen · speel af',en:'Click a genre · follow the lines · play it back'},
  h1:{nl:'Genrekaart',en:'Genre map'},show:{nl:'Toon',en:'Show'},all:{nl:'alle 2000',en:'all 2000'},top:{nl:'top ',en:'top '},
  play:{nl:'▶ Speel de geschiedenis af',en:'▶ Play back the history'},pause:{nl:'❚❚ Pauze',en:'❚❚ Pause'},
- hint:{tree:{nl:'Klik een genre · de lijnen laten zien waar het vandaan komt',en:'Click a genre · lines show where it came from'},world:{nl:'Waar elk genre ontstond · klik een genre',en:'Where each genre emerged · click a genre'},mosaic:{nl:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',en:'Every dot is a song: 1 top left, 2000 bottom right'},years:{nl:'Elk nummer in het jaar dat het uitkwam',en:'Every song in the year it was released'}},
+ hint:{tree:{nl:'Klik een genre · de lijnen laten zien waar het vandaan komt',en:'Click a genre · lines show where it came from'},world:{nl:'Waar elk genre ontstond · klik een genre',en:'Where each genre emerged · click a genre'},mosaic:{nl:'Elke stip is een nummer: 1 linksboven, 2000 rechtsonder',en:'Every dot is a song: 1 top left, 2000 bottom right'},years:{nl:'Elk nummer in het jaar dat het uitkwam',en:'Every song in the year it was released'},blocks:{nl:'Het uitzendschema: elk blokje is een uur, elke stip een nummer in volgorde van uitzending',en:'The broadcast schedule: every block is an hour, every dot a song in order of airing'}},
  songs:{nl:'nummers',en:'songs'},genres:{nl:'genres',en:'genres'},emerged:{nl:'ontstaan',en:'emerged'},best:{nl:'hoogste plek',en:'highest rank'},avg:{nl:'gem. jaar',en:'avg. year'},most:{nl:'Meest',en:'Most'},
  from:{nl:'Komt voort uit',en:'Grew out of'},to:{nl:'Leidde tot',en:'Led to'},dec:{nl:'Per decennium',en:'Per decade'},inlist:{nl:'Nummers in de lijst',en:'Songs in the list'},none:{nl:'Geen nummers in deze selectie.',en:'No songs in this selection.'},
  genre:{nl:'genre',en:'genre'},nothing:{nl:'Niets gevonden',en:'Nothing found'},more:{nl:'meer, gemarkeerd op de kaart',en:'more, highlighted on the map'},
  apple:{nl:'Luister op Apple Music',en:'Listen on Apple Music'},nofrag:{nl:'Geen fragment beschikbaar',en:'No preview available'},zin:{nl:'Inzoomen',en:'Zoom in'},zout:{nl:'Uitzoomen',en:'Zoom out'},zfit:{nl:'Passend maken',en:'Fit'},
  sub2:{nl:'Radio 2 · editie 2026',en:'Radio 2 · 2026 edition'},pickp:{nl:'Kies een nummer om te beluisteren',en:'Pick a song to listen'}};
 const tr=k=>T[k][lang];
+const DAYS={nl:['zo','ma','di','wo','do','vr','za'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
+const dayOf=d=>new Date(Date.UTC(2026,11,25+d)).getUTCDay();
+const hm=(t,sep)=>{const m=t%1440;return Math.floor(m/60)+sep+String(m%60).padStart(2,'0')};
+const when=s=>{const d=Math.floor(s.t/1440);return DAYS[lang][dayOf(d)]+' '+(25+d)+' '+(lang==='en'?'Dec':'dec')+' · '+hm(s.t,lang==='en'?':':'.')+(lang==='en'?'':' uur')};
 const gN=g=>lang==='en'?g.en.n:g.nl, gD=g=>lang==='en'?g.en.d:g.d, gP=g=>lang==='en'?g.en.p:g.place, fN=f=>lang==='en'?f.en:f.nl;
 const MUSIC='https://npo-artistdb.b-cdn.net/images/',AUD='https://assets.stemtool.npox.nl/audio/';
 const coverUrl=s=>s.cover?MUSIC+s.cover+'?width=96&height=96':'';
@@ -207,7 +212,7 @@ function stopPlay(){state.playing=false;$('#play').textContent=tr('play');timer&
 function paintYear(){$('#year').value=state.cursor;$('#yv').textContent=state.cursor;$('#yearbig').textContent=state.cursor;applyState()}
 function rankLabel(){$('#rankv').textContent=state.rankMax==2000?tr('all'):tr('top')+state.rankMax}
 function setView(v){state.view=v;zk=null;document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- $('#hint').textContent=tr('hint')? '':'';$('#hint').textContent=T.hint[v][lang];
+ $('#hint').textContent=tr('hint')? '':'';$('#hint').textContent=T.hint[v][lang];$('#hint').style.display=(v==='tree'||v==='world')?'block':'none';
  build()}
 function applyLang(){document.documentElement.lang=lang;$('#lang').textContent=lang==='nl'?'EN':'NL';
  document.querySelectorAll('#views button').forEach((b,i)=>b.textContent=T.views[lang][i]);
@@ -294,6 +299,15 @@ function dotView(svg,root){
   const cols=Math.ceil(Math.sqrt(vs.length*(W-380)/(H-60)));const rows=Math.ceil(vs.length/cols);
   const cell=Math.min((W-60)/cols,(H-50)/rows);const ox=(W-cell*cols)/2,oy=24;
   pos=vs.map((s,i)=>[ox+(i%cols)*cell+cell/2,oy+Math.floor(i/cols)*cell+cell/2]);dots.cell=cell;
+ }else if(state.view==='blocks'){
+  const hrs={};vs.forEach(x=>{const h=Math.floor(x.t/60);(hrs[h]=hrs[h]||[]).push(x)});Object.values(hrs).forEach(a=>a.sort((a,b)=>a.t-b.t));
+  const lm=44,tm=38,cw=(W-lm-14)/7,rh=(H-tm-10)/24;const mx=d3.max(Object.values(hrs),a=>a.length)||12;
+  const r=Math.max(1.8,Math.min(rh/2-1.5,(cw-10)/(2*mx)/1*1.0));dots.cell=2*r+.8;
+  const bg=root.append('g'),ax=root.append('g').attr('class','axis');
+  for(let d=0;d<7;d++){ax.append('text').attr('x',lm+d*cw+cw/2).attr('y',tm-14).attr('text-anchor','middle').text(DAYS[lang][dayOf(d)]+' '+(25+d)+' dec')}
+  for(let h=0;h<24;h++){ax.append('text').attr('x',lm-8).attr('y',tm+h*rh+rh/2+4).attr('text-anchor','end').text(h+(lang==='en'?':00':'.00'))}
+  for(let h=0;h<168;h++){const d=Math.floor(h/24),hh=h%24;bg.append('rect').attr('x',lm+d*cw+1).attr('y',tm+hh*rh+1).attr('width',cw-2).attr('height',rh-2).attr('rx',2).attr('fill',hh%2?'#1A1917':'#161514')}
+  pos=vs.map(x=>{const h=Math.floor(x.t/60),d=Math.floor(h/24),hh=h%24,a=hrs[h],i=a.indexOf(x),n=a.length;const w=n*(2*r+1);return [lm+d*cw+cw/2-w/2+i*(2*r+1)+r+.5,tm+hh*rh+rh/2]});
  }else{
   const years=d3.range(1950,2027);const band=Math.max(10,(W-90)/years.length);const gap=1;
   const r=Math.max(2,Math.min(4,band/3));const per=Math.max(1,Math.floor(band/(2*r+gap)));
@@ -307,7 +321,7 @@ function dotView(svg,root){
  const rr=Math.max(1.5,dots.cell/2-.7);
  root.append('g').selectAll('circle').data(vs).join('circle').attr('class','dot').attr('cx',(d,i)=>pos[i][0]).attr('cy',(d,i)=>pos[i][1]).attr('r',rr)
   .attr('fill',d=>col(d.g)).style('cursor','pointer')
-  .on('mousemove',(e,d)=>showTip(e,`<b>${esc(d.title)}</b><span>${d.rank} · ${esc(d.artist)} · ${d.year}<br>${gN(G[d.g])}</span>`)).on('mouseleave',hideTip)
+  .on('mousemove',(e,d)=>showTip(e,`<b>${esc(d.title)}</b><span>${d.rank} · ${esc(d.artist)} · ${d.year}<br>${gN(G[d.g])}<br>${when(d)}</span>`)).on('mouseleave',hideTip)
   .on('click',(e,d)=>{e.stopPropagation();pickSong(d);playSong(d.rank)});
  d3.select('#stage svg').on('click',()=>{state.sel=null;state.song=null;closePanel();applyState()});
 }
@@ -329,7 +343,7 @@ function select(id){state.sel=id;state.song=null;openGenre(id);applyState()}
 function pickSong(s){state.song=s;state.sel=null;openGenre(s.g,s);applyState()}
 function closePanel(){$('#panel').classList.remove('open');state.sel=null;state.song=null;applyState()}
 function songRow(s,hl){const cu=coverUrl(s),fr=fragUrl(s);
- return `<div class="song${hl?' hl':''}" data-r="${s.rank}"><button class="cv" ${fr?`onclick="playSong(${s.rank})"`:'disabled'} title="${fr?'▶':tr('nofrag')}" style="${cu?`background-image:url('${cu}')`:''}"><span>${fr?'▶':''}</span></button><span><b>${esc(s.title)}</b><em>${s.rank} · ${esc(s.artist)} · ${s.year}</em></span><a class="am" href="${appleUrl(s)}" target="_blank" rel="noopener" title="${tr('apple')}">${APPLE_I}</a></div>`}
+ return `<div class="song${hl?' hl':''}" data-r="${s.rank}"><button class="cv" ${fr?`onclick="playSong(${s.rank})"`:'disabled'} title="${fr?'▶':tr('nofrag')}" style="${cu?`background-image:url('${cu}')`:''}"><span>${fr?'▶':''}</span></button><span><b>${esc(s.title)}</b><em>${s.rank} · ${esc(s.artist)} · ${s.year}<br>${when(s)}</em></span><a class="am" href="${appleUrl(s)}" target="_blank" rel="noopener" title="${tr('apple')}">${APPLE_I}</a></div>`}
 const APPLE_I='<svg viewBox="0 0 24 24" width="14" height="14" fill="#fff" aria-hidden="true"><path d="M16 3v11.2a3.2 3.2 0 1 1-1.8-2.9V6.4l-6 1.3v8.5a3.2 3.2 0 1 1-1.8-2.9V5.6z"/></svg>';
 function openGenre(id,hlSong){
  const g=G[id],f=FAM[g.f];const all=S.filter(s=>s.g===id).sort((a,b)=>a.rank-b.rank);const shown=all.filter(s=>s.rank<=state.rankMax);
@@ -352,7 +366,7 @@ function openGenre(id,hlSong){
 const au=new Audio();au.preload='none';let cur=null;
 function playSong(r){const s=S.find(x=>x.rank===r);if(!s)return;cur=s;const fr=fragUrl(s);
  $('#player').classList.add('on');$('#pc').style.backgroundImage=coverUrl(s)?`url('${coverUrl(s)}')`:'none';
- $('#pt').textContent=s.title;$('#pa').textContent=s.rank+' · '+s.artist+' · '+s.year;$('#pam').href=appleUrl(s);$('#pam').title=tr('apple');
+ $('#pt').textContent=s.title;$('#pa').textContent=s.rank+' · '+s.artist+' · '+s.year+' · '+when(s);$('#pam').href=appleUrl(s);$('#pam').title=tr('apple');
  if(!fr){au.pause();$('#pp').textContent='▶';$('#pa').textContent+=' · '+tr('nofrag');return}
  au.src=fr;au.play().catch(()=>{});markPlaying()}
 function markPlaying(){document.querySelectorAll('.song').forEach(e=>e.classList.toggle('now',cur&&+e.dataset.r===cur.rank))}

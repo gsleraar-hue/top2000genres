@@ -1,6 +1,7 @@
 import json,glob,re,os,openpyxl
 L=lambda p:json.load(open(p,encoding='utf8'))
-chart={x['position']['current']:x['track'] for x in L('data/chart26.json')['positions']}
+chart_full={x['position']['current']:x for x in L('data/chart26.json')['positions']}
+chart={r:x['track'] for r,x in chart_full.items()}
 years={r[0]:r[3] for r in openpyxl.load_workbook('data/top2000-2026.xlsx').active.iter_rows(min_row=3,values_only=True)}
 g=L('data/genres.json');desc=L('data/desc.json');en=L('data/en.json')
 apple=L('data/apple.json') if os.path.exists('data/apple.json') else {}
@@ -16,7 +17,9 @@ for r in range(1,2001):
     cover=(t.get('coverUrl') or '').split('?')[0].replace('https://npo-artistdb.b-cdn.net/images/','')
     pv=(t.get('previewUrl') or '').split('?')[0].replace('https://assets.stemtool.npox.nl/audio/','')
     a=apple.get(str(r)) or 0
-    songs.append([r,title,t['artist'],c[0],y,c[2],cover,pv,a])
+    bt=t_=None
+    iso=chart_full[r]['broadcastTime'];tm=(int(iso[8:10])-25)*1440+int(iso[11:13])*60+int(iso[14:16])
+    songs.append([r,title,t['artist'],c[0],y,c[2],cover,pv,a,tm])
 print('songs',len(songs),'missing',len(miss),'years corrected',yfix,'previews',sum(1 for s in songs if s[7]),'apple',sum(1 for s in songs if s[8]))
 for x in g['genres']:
     x['d']=desc[x['id']];e=en['g'][x['id']];x['en']={'n':e[0],'p':e[1],'d':e[2]}
