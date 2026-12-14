@@ -79,7 +79,7 @@ body.zen #app{grid-template-rows:minmax(0,1fr) auto auto}
 h4{font:12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:14px 0 6px;font-weight:400}
 .songs{display:flex;flex-direction:column}
 .song{display:grid;grid-template-columns:46px 1fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.amb{display:inline-flex;align-items:center;gap:6px;background:#D63A31;color:#fff;text-decoration:none;font:600 12px var(--body);padding:8px 12px;border-radius:4px}.hchart{width:100%;height:auto;display:block;margin:6px 0 4px}.hchart text{font:10px var(--mono);fill:var(--soft)}.hstat{display:flex;gap:18px;margin:8px 0}.hstat div{font:700 20px var(--oswald,Oswald)}.hstat small{display:block;font:11px var(--body);color:var(--soft);font-weight:400}.song .tt{cursor:pointer}.song .tt:hover b{text-decoration:underline}
+.cv.big span{opacity:1;font-size:20px}.cv.big{box-shadow:0 2px 8px #0003}.amb{display:inline-flex;align-items:center;gap:6px;background:#D63A31;color:#fff;text-decoration:none;font:600 12px var(--body);padding:8px 12px;border-radius:4px}.hchart{width:100%;height:auto;display:block;margin:6px 0 4px}.hchart text{font:10px var(--mono);fill:var(--soft)}.hstat{display:flex;gap:18px;margin:8px 0}.hstat div{font:700 20px var(--oswald,Oswald)}.hstat small{display:block;font:11px var(--body);color:var(--soft);font-weight:400}.song .tt{cursor:pointer}.song .tt:hover b{text-decoration:underline}
 .song.hl{background:var(--yellow);margin:0 -8px;padding:8px;border-radius:3px}
 .song .r{font:700 12px var(--mono);color:var(--red)}
 .song b{font-weight:600}.song em{display:block;font-style:normal;color:var(--soft);font-size:12px}
@@ -107,9 +107,9 @@ footer .n{color:var(--dim);font:11px var(--mono);letter-spacing:.06em;text-trans
 @media(max-width:900px){nav button{padding:9px 8px;font-size:11px}.brand span{display:none}#q input{width:130px}#panel{top:auto;height:62%;width:100%;border-left:0;border-top:4px solid var(--yellow);transform:translateY(100%)}#panel.open{transform:none}footer{grid-template-columns:auto auto 1fr}footer .n{display:none}}
 #lang{font:12px/1 var(--mono);letter-spacing:.06em;border:1px solid #3A3833;background:none;color:#D9D5CC;padding:9px 10px;border-radius:3px}
 #lang:hover{border-color:var(--yellow);color:#fff}
-.song .cv{width:44px;height:44px;border-radius:4px;border:0;background:#ddd center/cover;position:relative;padding:0;color:#fff;overflow:hidden}
-.song .cv span{position:absolute;inset:0;display:grid;place-items:center;background:#0006;font-size:13px;opacity:0;transition:opacity .15s}
-.song .cv:hover span,.song.now .cv span,.cv.playing span{opacity:1}
+.cv{cursor:pointer;width:44px;height:44px;border-radius:4px;border:0;background:#ddd center/cover;position:relative;padding:0;color:#fff;overflow:hidden}
+.cv span{position:absolute;inset:0;display:grid;place-items:center;background:#0006;font-size:13px;opacity:0;transition:opacity .15s}
+.cv:hover span,.song.now .cv span,.cv.playing span{opacity:1}
 .song .cv:disabled{opacity:.55;cursor:default}
 .song{grid-template-columns:44px 1fr auto!important;align-items:center!important;gap:10px!important}
 .song.now{background:#00000010;margin:0 -8px;padding:8px;border-radius:3px}
@@ -442,7 +442,7 @@ function openSong(rank){const s=S.find(x=>x.rank===rank);if(!s)return;const g=G[
  else body=`<h4>${tr('hist')}</h4><p style="color:var(--soft)">${raw?tr('hnew'):tr('hnone')}</p>`;
  $('#panel').innerHTML=`<div class="ph" style="background:${f.color}"><button class="x" onclick="closePanel()">×</button>
  <span class="chip">${gN(g)}</span><h2>${esc(s.title)}</h2><div class="meta">${esc(s.artist)} · ${s.year} · ${tr('plek')} ${s.rank} · ${when(s)}</div></div>
- <div class="pb"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><button class="cv" data-r="${s.rank}" style="width:56px;height:56px;flex:none;${cu?`background-image:url('${cu}')`:''}" ${fr?`onclick="toggleSong(${s.rank})"`:'disabled'}><span>${fr?'▶':''}</span></button><a class="amb" target="_blank" rel="noopener" href="${appleUrl(s)}">${APPLE_I}<span>Apple Music</span></a></div>
+ <div class="pb"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><button class="cv big" data-r="${s.rank}" style="width:72px;height:72px;flex:none;${cu?`background-image:url('${cu}')`:''}" ${fr?`onclick="toggleSong(${s.rank})"`:'disabled'}><span>${fr?'▶':''}</span></button><a class="amb" target="_blank" rel="noopener" href="${appleUrl(s)}">${APPLE_I}<span>Apple Music</span></a></div>
  ${body}<h4>${tr('hgenre')}</h4><div class="links"><button onclick="select('${g.id}')">${gN(g)}</button></div></div>`;
  $('#panel').classList.add('open');$('#panel').scrollTop=0;applyState();markPlaying()}
 function closePanel(){$('#panel').classList.remove('open');state.sel=null;state.song=null;applyState()}
