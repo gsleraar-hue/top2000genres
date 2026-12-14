@@ -42,8 +42,8 @@ if os.path.exists('data/gender/all.json'):
         if w: who[str(r)]={'solo':'s','duo':'d','groep':'g'}[w[0]]+w[1]
     print('who',len(who))
 ever={}
-if os.path.exists('data/history_raw.json'):
-    hr=json.load(open('data/history_raw.json'));ne=[len(v) for v in hr.values() if v]
+if os.path.exists('data/history_raw2.json'):
+    hr=json.load(open('data/history_raw2.json'));ne=[len(v['h']) for v in hr.values() if v['h']]
     ever={'total':len(ne)+(2000-len(hist)),'db':len(ne),'once':sum(1 for n in ne if n==1),'always':sum(1 for n in ne if n==28)}
     print('ever',ever)
 data={'families':g['families'],'genres':g['genres'],'songs':songs,'hist':hist,'who':who,'ever':ever}
